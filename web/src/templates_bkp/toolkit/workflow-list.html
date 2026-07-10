@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workflows — ELEA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #14171e;
+      --surface2: #1a1e28;
+      --border: #252a36;
+      --text: #d4d8e4;
+      --text-dim: #7c839a;
+      --text-bright: #eef0f6;
+      --accent: #6b8afd;
+      --formal: #38c97a;
+      --warning: #f2c66d;
+      --danger: #ff7d7d;
+      --radius: 8px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .page {
+      max-width: 1300px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      color: var(--text-bright);
+      margin: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .workflow-id {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .status {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .status.draft { background: rgba(255,125,125,0.1); color: var(--danger); }
+    .status.configured { background: rgba(242,198,109,0.1); color: var(--warning); }
+    .status.running { background: rgba(107,138,253,0.1); color: var(--accent); }
+    .status.completed { background: rgba(56,201,122,0.1); color: var(--formal); }
+
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 700px) {
+      .meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="topbar">
+      <h1>Workflows</h1>
+      <a href="{{ url_for('workflow_create') }}" class="btn btn-primary">+ New workflow</a>
+    </div>
+
+    {% if workflows %}
+      <div class="grid">
+        {% for wf in workflows %}
+          <div class="card">
+            <div class="card-top">
+              <span class="workflow-id">{{ wf.id }}</span>
+              <span class="status {{ wf.status }}">{{ wf.status }}</span>
+            </div>
+
+            <div class="title">{{ wf.name }}</div>
+
+            <div class="desc">
+              {{ wf.description or "No description provided." }}
+            </div>
+
+            <div class="meta">
+              <div>Steps: {{ wf.steps_count }}</div>
+              <div>Last run: {{ wf.last_run or "—" }}</div>
+              <div>Owner: {{ wf.owner or "—" }}</div>
+              <div>DAG: {{ wf.dag_id }}</div>
+            </div>
+
+            <div class="actions">
+              <a href="{{ url_for('workflow_detail', workflow_id=wf.id) }}" class="btn">Open</a>
+              <a href="{{ url_for('workflow_delete', workflow_id=wf.id) }}" class="btn">Delete</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        No workflows yet.<br><br>
+        <a href="{{ url_for('workflow_create') }}" class="btn btn-primary">Create your first workflow</a>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

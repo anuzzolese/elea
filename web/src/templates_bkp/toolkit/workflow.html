@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow configurations — ELEA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #14171e;
+      --surface2: #1a1e28;
+      --surface3: #10131a;
+      --border: #252a36;
+      --border-light: #2d3344;
+      --text: #d4d8e4;
+      --text-dim: #7c839a;
+      --text-bright: #eef0f6;
+      --accent: #6b8afd;
+      --accent-dim: #4a6ad4;
+      --formal: #38c97a;
+      --formal-bg: rgba(56,201,122,0.08);
+      --warning: #f2c66d;
+      --warning-bg: rgba(242,198,109,0.08);
+      --danger: #ff7d7d;
+      --danger-bg: rgba(255,125,125,0.08);
+      --radius: 8px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title-wrap h1 {
+      margin: 0 0 6px 0;
+      font-family: "Fraunces", serif;
+      font-size: 34px;
+      line-height: 1.1;
+      color: var(--text-bright);
+      letter-spacing: -0.4px;
+    }
+
+    .title-wrap p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 14px;
+      max-width: 78ch;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f1218 0%, #161b26 100%);
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      color: var(--text-bright);
+      letter-spacing: -0.3px;
+    }
+
+    .panel-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .badge-formal {
+      color: var(--formal);
+      border-color: rgba(56,201,122,0.22);
+      background: var(--formal-bg);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-item {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-light);
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(107,138,253,0.08);
+      color: var(--text-bright);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+      border-color: var(--accent-dim);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      color: white;
+    }
+
+    .btn-danger {
+      border-color: rgba(255,125,125,0.3);
+      color: #ffb0b0;
+      background: rgba(255,125,125,0.06);
+    }
+
+    .config-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .config-card {
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .config-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .config-id {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .config-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+
+    .config-desc {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .config-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .config-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-light);
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 24px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    .flash-list {
+      margin-bottom: 16px;
+    }
+
+    .flash {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .flash.error {
+      background: var(--danger-bg);
+      border: 1px solid rgba(255,125,125,0.25);
+      color: #ffb0b0;
+    }
+
+    .flash.success {
+      background: var(--formal-bg);
+      border: 1px solid rgba(56,201,122,0.25);
+      color: #8ee3b2;
+    }
+
+    .inline-form {
+      margin: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        padding: 16px;
+      }
+
+      .topbar {
+        flex-direction: column;
+      }
+
+      .config-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Workflow configurations</h1>
+        <p>
+          View all executable configurations associated with this workflow.
+          Each configuration can be opened, managed, or removed.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <a href="{{ url_for('workflows') }}" class="btn">← Back to workflow</a>
+        <a href="{{ url_for('workflow_configuration_create', workflow_id=workflow.workflow_id) }}" class="btn btn-primary">+ New configuration</a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="layout">
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Workflow information</h2>
+            <p>Context for the configurations listed in this page.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="badges">
+              <span class="badge">{{ workflow.workflow_id }}</span>
+              <span class="badge badge-formal">FLOW workflow</span>
+              <span class="badge">Plan</span>
+              <span class="badge">{{ workflow.status or 'draft' }}</span>
+            </div>
+
+            <div class="meta-list">
+              <div class="meta-item">
+                <div class="meta-label">Workflow name</div>
+                <div class="meta-value">{{ workflow.name }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Description</div>
+                <div class="meta-value">{{ workflow.description or 'No description provided.' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Workflow URI</div>
+                <div class="meta-value mono">{{ workflow.uri or '—' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Number of steps</div>
+                <div class="meta-value">{{ workflow.activities if workflow.activities is not none else '—' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Available configurations</div>
+                <div class="meta-value">
+                    {% if workflow.configurations %}
+                    {{ workflow.configurations|length }}
+                    {% else %}
+                    0
+                    {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Available configurations</h2>
+            <p>Each configuration represents an executable setup for this workflow.</p>
+          </div>
+
+          <div class="panel-body">
+            {% if workflow.configurations %}
+              <div class="config-list">
+                {% for config in workflow.configurations %}
+                  <div class="config-card">
+                    <div class="config-top">
+                      <div>
+                        <div class="config-id">{{ config.id }}</div>
+                        <div class="config-name">{{ config.name }}</div>
+                      </div>
+
+                      <div class="badges">
+                        <span class="badge">Configuration</span>
+                        {% if config.status %}
+                          <span class="badge">{{ config.status }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+
+                    <div class="config-desc">
+                      {{ config.description or 'No description provided.' }}
+                    </div>
+
+                    <div class="config-meta">
+                      <div>Created by: {{ config.creator or '—' }}</div>
+                      <div>Updated: {{ config.updated_at or '—' }}</div>
+                      <div>DAG ID: {{ config.dag_id or '—' }}</div>
+                      <div>Executions: {{ config.executions_count if config.executions_count is not none else '—' }}</div>
+                    </div>
+
+                    <div class="config-actions">
+                      <a
+                        href="{{ url_for('workflow_configuration_detail', workflow_id=workflow.workflow_id, config_id=config.id) }}"
+                        class="btn"
+                      >
+                        Open
+                      </a>
+
+                      <a
+                        href="{{ url_for('workflow_configuration_detail', workflow_id=workflow.workflow_id, config_id=config.id) }}"
+                        class="btn"
+                      >
+                        Delete
+                      </a>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state">
+                <p>No configurations are currently available for this workflow.</p>
+                <p style="margin-top:12px;">
+                  <a href="{{ url_for('workflow_configuration_create', workflow_id=workflow.workflow_id) }}" class="btn btn-primary">
+                    Create the first configuration
+                  </a>
+                </p>
+              </div>
+            {% endif %}
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

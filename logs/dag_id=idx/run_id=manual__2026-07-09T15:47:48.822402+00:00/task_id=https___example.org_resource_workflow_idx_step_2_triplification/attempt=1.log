@@ -1,0 +1,35 @@
+[2026-07-09T15:47:52.044+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: idx.https___example.org_resource_workflow_idx_step_2_triplification manual__2026-07-09T15:47:48.822402+00:00 [queued]>
+[2026-07-09T15:47:52.054+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: idx.https___example.org_resource_workflow_idx_step_2_triplification manual__2026-07-09T15:47:48.822402+00:00 [queued]>
+[2026-07-09T15:47:52.055+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-07-09T15:47:52.062+0000] {taskinstance.py:2191} INFO - Executing <Task(WHOWOperator): https___example.org_resource_workflow_idx_step_2_triplification> on 2026-07-09 15:47:48.822402+00:00
+[2026-07-09T15:47:52.077+0000] {standard_task_runner.py:60} INFO - Started process 43712 to run task
+[2026-07-09T15:47:52.078+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'idx', 'https___example.org_resource_workflow_idx_step_2_triplification', 'manual__2026-07-09T15:47:48.822402+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/dagfactoryV2.py', '--cfg-path', '/tmp/tmp_2wf8vo7']
+[2026-07-09T15:47:52.079+0000] {standard_task_runner.py:88} INFO - Job 27: Subtask https___example.org_resource_workflow_idx_step_2_triplification
+[2026-07-09T15:47:52.101+0000] {task_command.py:423} INFO - Running <TaskInstance: idx.https___example.org_resource_workflow_idx_step_2_triplification manual__2026-07-09T15:47:48.822402+00:00 [running]> on host 4fdbea07191a
+[2026-07-09T15:47:52.127+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='idx' AIRFLOW_CTX_TASK_ID='https___example.org_resource_workflow_idx_step_2_triplification' AIRFLOW_CTX_EXECUTION_DATE='2026-07-09T15:47:48.822402+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-07-09T15:47:48.822402+00:00'
+[2026-07-09T15:47:52.132+0000] {logging_mixin.py:188} INFO - IN DATA: <DagRun idx @ 2026-07-09 15:47:48.822402+00:00: manual__2026-07-09T15:47:48.822402+00:00, state:running, queued_at: 2026-07-09 15:47:48.824041+00:00. externally triggered: True>
+[2026-07-09T15:47:52.132+0000] {logging_mixin.py:188} INFO - Bound services: {'https://w3id.org/whow/onto/flow/ingestion': {'endpoint': 'ws://host.docker.internal:8765/ingestion', 'data': {'title': 'ERCC dataset', 'description': 'Data gathered from the ERCC portal', 'distributions': [{'id': 'ercc_distr', 'mimetype': 'application/json', 'accessURL': 'https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D='}], 'store': True}}, 'https://w3id.org/whow/onto/flow/mapping': {'endpoint': 'ws://host.docker.internal:8765/mapping', 'data': {'graphs': []}}, 'https://w3id.org/whow/onto/flow/storing': {'endpoint': 'ws://host.docker.internal:8765/triplestore'}}
+[2026-07-09T15:47:52.133+0000] {logging_mixin.py:188} INFO - Communicating with ws://host.docker.internal:8765/mapping
+[2026-07-09T15:47:52.182+0000] {logging_mixin.py:188} INFO - Sent request to ws://host.docker.internal:8765/mapping.
+[2026-07-09T15:47:52.185+0000] {logging_mixin.py:188} INFO - Waiting response from ws://host.docker.internal:8765/mapping...
+[2026-07-09T15:47:52.205+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.9/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/opt/airflow/dags/dagfactoryV2.py", line 116, in execute
+    out = asyncio.run(communicate_with(service_uri, json.dumps(data)))
+  File "/usr/local/lib/python3.9/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/local/lib/python3.9/asyncio/base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "/opt/airflow/dags/dagfactoryV2.py", line 61, in communicate_with
+    data = await websocket.recv()
+  File "/home/airflow/.local/lib/python3.9/site-packages/websockets/legacy/protocol.py", line 568, in recv
+    await self.ensure_open()
+  File "/home/airflow/.local/lib/python3.9/site-packages/websockets/legacy/protocol.py", line 944, in ensure_open
+    raise self.connection_closed_exc()
+websockets.exceptions.ConnectionClosedError: received 1011 (unexpected error); then sent 1011 (unexpected error)
+[2026-07-09T15:47:52.222+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=idx, task_id=https___example.org_resource_workflow_idx_step_2_triplification, execution_date=20260709T154748, start_date=20260709T154752, end_date=20260709T154752
+[2026-07-09T15:47:52.227+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 27 for task https___example.org_resource_workflow_idx_step_2_triplification (received 1011 (unexpected error); then sent 1011 (unexpected error); 43712)
+[2026-07-09T15:47:52.261+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-07-09T15:47:52.272+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login required — ECMO-CORE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #14171e;
+      --surface2: #1a1e28;
+      --border: #252a36;
+      --text: #d4d8e4;
+      --text-dim: #7c839a;
+      --text-bright: #eef0f6;
+      --accent: #6b8afd;
+      --accent-dim: #4a6ad4;
+      --warning: #f2c66d;
+      --warning-bg: rgba(242, 198, 109, 0.08);
+      --warning-border: rgba(242, 198, 109, 0.22);
+      --radius: 6px;
+      --shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+
+    .notice-shell {
+      width: 100%;
+      max-width: 620px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .notice-header {
+      padding: 28px 32px 18px 32px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f1218 0%, #161b26 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin-bottom: 14px;
+    }
+
+    .notice-header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--text-bright);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .notice-header p {
+      color: var(--text-dim);
+      font-size: 15px;
+    }
+
+    .notice-body {
+      padding: 28px 32px 32px 32px;
+    }
+
+    .notice-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .notice-meta {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-radius: var(--radius);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dim) 100%);
+      border: 1px solid var(--accent-dim);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(107,138,253,0.08);
+      border-color: var(--accent);
+      color: var(--text-bright);
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-shell">
+    <div class="notice-header">
+      <div class="eyebrow">Authentication required</div>
+      <h1>Login required</h1>
+      <p>You must be authenticated before accessing this resource.</p>
+    </div>
+
+    <div class="notice-body">
+      <div class="notice-box">
+        Your session is missing or has expired. Please log in to continue.
+      </div>
+
+      <div class="notice-meta">
+        AUTH · SESSION REQUIRED · ACCESS RESTRICTED
+      </div>
+
+      <div class="actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Go to login</a>
+        <a href="/" class="btn btn-secondary">Return to home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

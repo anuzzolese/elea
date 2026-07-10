@@ -1,0 +1,708 @@
+@base <file:///Users/andrea/Documents/Consulenze/JRC/Primo%20contratto/ECMO/ontoedit/elea/web/src/ingestion/meta/catalog.ttl> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/whow/data/catalog/1384bfe2-ddff-477e-aab3-59637ec3e10b> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/10d07f5a-de56-4d40-81c6-7e2d3d99de8f> .
+
+<https://w3id.org/whow/data/catalog/159eda71-891c-4fd7-9f7a-a8e266ce8d5c> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/d322ca43-63ce-4b25-bc98-fc82c81ce40e> .
+
+<https://w3id.org/whow/data/catalog/1be2cce0-0757-47a9-bb5e-581eb29d00ad> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/995cfacd-8686-4ce8-8c94-0b50e66318e2> .
+
+<https://w3id.org/whow/data/catalog/23acd7ef-e99c-4bb9-aa61-34c9caecfdec> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/4eb9fa65-aedb-491d-aad6-b28f4de7d279> .
+
+<https://w3id.org/whow/data/catalog/2c4c09c1-ab50-4c40-8305-57e92a8c065d> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/f59d929d-6ee4-4e78-9ac8-a3125d887be4> .
+
+<https://w3id.org/whow/data/catalog/2dcd1c84-9b01-4361-b8d0-1d58acd32652> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/e96cd1aa-c812-452f-8599-59ac93660728> .
+
+<https://w3id.org/whow/data/catalog/37bfdf8d-878c-46df-bced-89a3f458b176> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/92b4c5dc-1d19-40e7-a349-012fe9cb0391> .
+
+<https://w3id.org/whow/data/catalog/3a986a1b-87c2-4515-8e3f-908507481758> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/cc934db2-d0c8-4aaa-b118-935de0542222> .
+
+<https://w3id.org/whow/data/catalog/4f081e1a-0f25-4313-bb3e-b14df16641d8> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/6ca05260-7198-48fa-8910-3772962b490d> .
+
+<https://w3id.org/whow/data/catalog/51591c2e-dd30-441c-b5e1-c17d133d1d9a> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/433f0b2f-6d0e-44c9-a9bf-c8912c5c5191> .
+
+<https://w3id.org/whow/data/catalog/53ab0377-9f9b-4e39-8aab-1a144b653675> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/24c5826d-2b86-47d1-ba13-f6f0f7871b7c> .
+
+<https://w3id.org/whow/data/catalog/5cefcf58-05b4-4f13-b280-98536efc4931> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/80e76980-9bf3-41ee-8285-424b1e5226db> .
+
+<https://w3id.org/whow/data/catalog/668df7a3-fb5b-46ac-8ed7-46e992efd427> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/3d83d327-06ca-4ee1-abf8-784ed1beb686> .
+
+<https://w3id.org/whow/data/catalog/7d53863f-c341-4fef-9854-aa2bad723e0a> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/8d6be2e7-a16d-494c-bb53-f1444f5c35a8> .
+
+<https://w3id.org/whow/data/catalog/80c9c361-ba0c-4e18-a215-b884be502ef7> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/1ffd1e4c-4275-447b-a697-7dd5076c58c2> .
+
+<https://w3id.org/whow/data/catalog/8189c525-49b9-4d4b-aed0-e2ea1c98d93e> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/d5c38153-47ce-4dad-9b5f-db5fa314de87> .
+
+<https://w3id.org/whow/data/catalog/84d40121-736a-4825-a5c0-e06001c1a372> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/4df6d532-36d7-48e3-a21b-e178f097c3bc> .
+
+<https://w3id.org/whow/data/catalog/86630e6f-b6a6-4be9-9124-92616c4048c2> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/750b84ce-08ff-4f40-85a2-9d2445b00fcf> .
+
+<https://w3id.org/whow/data/catalog/88352e31-238a-4130-84b7-ca3a5daf882f> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/8de87f38-e719-4831-8743-ece53adf30f3> .
+
+<https://w3id.org/whow/data/catalog/89cbee33-371e-4051-bd95-523ee8203fc3> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/eece44ba-63c9-4985-a53c-cf419f2ed96d> .
+
+<https://w3id.org/whow/data/catalog/89d4924a-8f98-4c59-a31f-ba1e8388bfd5> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/3572c2d6-3d6b-4755-a7b9-8d43abc1d069> .
+
+<https://w3id.org/whow/data/catalog/8c0dafef-8e6e-45e0-9ce7-c28e538d87d3> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/03283588-b672-4558-9b21-8abeafd18895> .
+
+<https://w3id.org/whow/data/catalog/8d537c43-9524-40c6-aba0-05c329cc4945> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/528148b0-ad77-4f62-b22b-d249ee1ee967> .
+
+<https://w3id.org/whow/data/catalog/8d6420d0-dc50-47f4-9674-9d0a7b659e65> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/9a557ca7-04da-452c-9cbe-271af3cfcb85> .
+
+<https://w3id.org/whow/data/catalog/9925ed02-a2b2-4c53-8259-8142ceef7a0d> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/79885ca0-f284-4418-a0fb-c0b59bb72232> .
+
+<https://w3id.org/whow/data/catalog/a6e07ee8-90f8-4ff6-b458-fe1cab5594ac> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/f745cfc8-7570-4b30-af52-def293280539> .
+
+<https://w3id.org/whow/data/catalog/abdb4a5c-d2ec-4ba7-9d56-eb713a4ef993> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/2c667b97-e8a2-47b6-bf50-922ba7c6f5cb> .
+
+<https://w3id.org/whow/data/catalog/ade90776-fa33-48a7-8cab-e91c4611e9f9> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/86280071-9375-4435-a46c-f7732a2fb05d> .
+
+<https://w3id.org/whow/data/catalog/ae60978d-f130-4957-bdf0-7a33629aca92> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/d769bdd8-cdea-409f-badb-95097438fbbd> .
+
+<https://w3id.org/whow/data/catalog/b350063b-6652-4e53-ac40-30223b01b7c0> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/7908534e-65fa-4eea-8d12-59c4be57e186> .
+
+<https://w3id.org/whow/data/catalog/b8b875b7-9452-457f-9440-b4706a568f0c> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/fb30a4f5-e54b-44ce-8b9c-52bbe6dcf059> .
+
+<https://w3id.org/whow/data/catalog/bb997b83-c3d5-434d-8d9d-39759f3cc564> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/0bac3b27-c02a-4cbf-9721-b43cbd91b82e> .
+
+<https://w3id.org/whow/data/catalog/bd89fea5-2aa8-4dc5-b6ce-82b80bd28c7e> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/4def1507-fde0-41a3-b26a-24cddfa32d84> .
+
+<https://w3id.org/whow/data/catalog/c663dc6c-7bce-4ce7-a8ff-3ce13f555ac7> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/df47ee27-033e-44af-b5b1-c171f1bacf32> .
+
+<https://w3id.org/whow/data/catalog/ce4845d9-d3c9-4a1e-ba62-c37aa79c7e6f> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/cb1460c2-6314-4a86-8016-63502dcd60dd> .
+
+<https://w3id.org/whow/data/catalog/d7a90f09-6412-419e-b348-19238fba9724> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/404a4756-4874-4093-b538-e43167665577> .
+
+<https://w3id.org/whow/data/catalog/e95fe907-b483-434e-aeea-83b4bc2fba23> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/cd31bd86-1424-41ca-b30f-96ef1f0f1d23> .
+
+<https://w3id.org/whow/data/catalog/f042742a-c7e4-499d-bf6d-7b524e163e53> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/68dbed87-77a4-47c9-b962-48e9446c75e1> .
+
+<https://w3id.org/whow/data/catalog/f23aea50-4b29-4f7f-8f10-e47ff9f588fa> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/f046c5ba-c81f-4dad-b879-ab7477e62723> .
+
+<https://w3id.org/whow/data/catalog/f75bfbb8-0ba2-4f25-a3bf-9c9bd7872e3a> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/570ad920-985e-4098-87a9-02ca1a64a8a7> .
+
+<https://w3id.org/whow/data/catalog/f7755519-71d8-423d-b48b-eb7fed70753e> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/6193cef5-2298-4dd8-872f-c09d84f0b40b> .
+
+<https://w3id.org/whow/data/catalog/f79cb79f-287b-4484-b391-9c0d8354a18e> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/69f9de95-7ae9-46de-8705-13aa8642f9e6> .
+
+<https://w3id.org/whow/data/catalog/f83f0cf3-0291-4e31-a77b-cfe26ecdfb2d> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/a0e29f1a-b88a-4b23-bca4-4877a622ecce> .
+
+<https://w3id.org/whow/data/catalog/f9226653-8137-4482-bc61-b778b3c5bf86> a dcat:Catalog ;
+    dcterms:description "Data gathered from the ERCC portal" ;
+    dcterms:title "ERCC dataset" ;
+    dcat:dataset <https://w3id.org/whow/data/dataset/246a8bdb-5be3-4c38-9cd8-27f9fada79b5> .
+
+<https://w3id.org/whow/data/dataset/03283588-b672-4558-9b21-8abeafd18895> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "03283588-b672-4558-9b21-8abeafd18895 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/570daef7-d58f-4e52-bbc2-0222948b9ec3> .
+
+<https://w3id.org/whow/data/dataset/0bac3b27-c02a-4cbf-9721-b43cbd91b82e> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "0bac3b27-c02a-4cbf-9721-b43cbd91b82e - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/41d04cbf-73fe-44ee-b585-1fd5f70df0c8> .
+
+<https://w3id.org/whow/data/dataset/10d07f5a-de56-4d40-81c6-7e2d3d99de8f> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "10d07f5a-de56-4d40-81c6-7e2d3d99de8f - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/4b737cd6-b7d1-4c4f-8d8f-120a9a726c13> .
+
+<https://w3id.org/whow/data/dataset/1ffd1e4c-4275-447b-a697-7dd5076c58c2> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "1ffd1e4c-4275-447b-a697-7dd5076c58c2 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/e26e25ac-1a05-43f6-a425-925697d37f80> .
+
+<https://w3id.org/whow/data/dataset/246a8bdb-5be3-4c38-9cd8-27f9fada79b5> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "246a8bdb-5be3-4c38-9cd8-27f9fada79b5 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/fc6e7fe9-9175-4ee4-9bfd-ef40ef01db46> .
+
+<https://w3id.org/whow/data/dataset/24c5826d-2b86-47d1-ba13-f6f0f7871b7c> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "24c5826d-2b86-47d1-ba13-f6f0f7871b7c - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/cf026f1b-63e1-466c-860f-49e7b1026d0f> .
+
+<https://w3id.org/whow/data/dataset/2c667b97-e8a2-47b6-bf50-922ba7c6f5cb> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "2c667b97-e8a2-47b6-bf50-922ba7c6f5cb - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/06db2ec2-925a-492b-a040-d314aae7d388> .
+
+<https://w3id.org/whow/data/dataset/3572c2d6-3d6b-4755-a7b9-8d43abc1d069> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "3572c2d6-3d6b-4755-a7b9-8d43abc1d069 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/ca155d42-2f8c-44a8-baf6-724ec9fa0446> .
+
+<https://w3id.org/whow/data/dataset/3d83d327-06ca-4ee1-abf8-784ed1beb686> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "3d83d327-06ca-4ee1-abf8-784ed1beb686 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/e3256206-7afb-49c4-aff9-99f22598e921> .
+
+<https://w3id.org/whow/data/dataset/404a4756-4874-4093-b538-e43167665577> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "404a4756-4874-4093-b538-e43167665577 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/cef57a8c-624c-42f4-9110-1a5fcee506ee> .
+
+<https://w3id.org/whow/data/dataset/433f0b2f-6d0e-44c9-a9bf-c8912c5c5191> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "433f0b2f-6d0e-44c9-a9bf-c8912c5c5191 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/02a5ba7c-fafb-401a-9f8b-22e4ba3bdb86> .
+
+<https://w3id.org/whow/data/dataset/4def1507-fde0-41a3-b26a-24cddfa32d84> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "4def1507-fde0-41a3-b26a-24cddfa32d84 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/4494018a-bd0a-4c6b-994d-7ea68dc3d946> .
+
+<https://w3id.org/whow/data/dataset/4df6d532-36d7-48e3-a21b-e178f097c3bc> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "4df6d532-36d7-48e3-a21b-e178f097c3bc - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/40be415e-8b2d-4197-8c5c-cbf6194c1536> .
+
+<https://w3id.org/whow/data/dataset/4eb9fa65-aedb-491d-aad6-b28f4de7d279> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "4eb9fa65-aedb-491d-aad6-b28f4de7d279 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/9d63625e-1c86-48fd-851b-c41ea1b08b03> .
+
+<https://w3id.org/whow/data/dataset/528148b0-ad77-4f62-b22b-d249ee1ee967> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "528148b0-ad77-4f62-b22b-d249ee1ee967 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/22efa3d5-368f-48fb-881b-ed9eab36ed54> .
+
+<https://w3id.org/whow/data/dataset/570ad920-985e-4098-87a9-02ca1a64a8a7> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "570ad920-985e-4098-87a9-02ca1a64a8a7 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/8cd8b072-f664-4b04-891f-3a33f47780bd> .
+
+<https://w3id.org/whow/data/dataset/6193cef5-2298-4dd8-872f-c09d84f0b40b> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "6193cef5-2298-4dd8-872f-c09d84f0b40b - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/39cd2c36-6dc9-4874-a36e-4dce45f9dbc7> .
+
+<https://w3id.org/whow/data/dataset/68dbed87-77a4-47c9-b962-48e9446c75e1> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "68dbed87-77a4-47c9-b962-48e9446c75e1 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/212ae908-5db3-4c86-b301-333269bb0bab> .
+
+<https://w3id.org/whow/data/dataset/69f9de95-7ae9-46de-8705-13aa8642f9e6> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "69f9de95-7ae9-46de-8705-13aa8642f9e6 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/fc655ba5-b1b5-4764-a0fa-dd0c47257f21> .
+
+<https://w3id.org/whow/data/dataset/6ca05260-7198-48fa-8910-3772962b490d> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "6ca05260-7198-48fa-8910-3772962b490d - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/785d41a1-8094-45ea-87cb-5ffe96d20952> .
+
+<https://w3id.org/whow/data/dataset/750b84ce-08ff-4f40-85a2-9d2445b00fcf> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "750b84ce-08ff-4f40-85a2-9d2445b00fcf - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/62e0eb5a-9ea9-4a28-a09b-bd60b2a2aa7b> .
+
+<https://w3id.org/whow/data/dataset/7908534e-65fa-4eea-8d12-59c4be57e186> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "7908534e-65fa-4eea-8d12-59c4be57e186 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/7a80301b-1ee7-40a2-9713-c6c2fce65207> .
+
+<https://w3id.org/whow/data/dataset/79885ca0-f284-4418-a0fb-c0b59bb72232> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "79885ca0-f284-4418-a0fb-c0b59bb72232 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/984fcf58-eefa-4723-93f8-6960f244c691> .
+
+<https://w3id.org/whow/data/dataset/80e76980-9bf3-41ee-8285-424b1e5226db> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "80e76980-9bf3-41ee-8285-424b1e5226db - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/8a15024a-ffcb-4a3e-8b9c-98dffe0d8741> .
+
+<https://w3id.org/whow/data/dataset/86280071-9375-4435-a46c-f7732a2fb05d> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "86280071-9375-4435-a46c-f7732a2fb05d - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/47e23870-9e77-464d-a411-5979c7255c0c> .
+
+<https://w3id.org/whow/data/dataset/8d6be2e7-a16d-494c-bb53-f1444f5c35a8> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "8d6be2e7-a16d-494c-bb53-f1444f5c35a8 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/e79455d5-ce31-4440-a4e4-51215efe375a> .
+
+<https://w3id.org/whow/data/dataset/8de87f38-e719-4831-8743-ece53adf30f3> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "8de87f38-e719-4831-8743-ece53adf30f3 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/fd59b515-e526-4163-8c12-fbe08f1ef028> .
+
+<https://w3id.org/whow/data/dataset/92b4c5dc-1d19-40e7-a349-012fe9cb0391> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "92b4c5dc-1d19-40e7-a349-012fe9cb0391 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/53352d43-0c35-4139-bd3d-a01f23d0cea3> .
+
+<https://w3id.org/whow/data/dataset/995cfacd-8686-4ce8-8c94-0b50e66318e2> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "995cfacd-8686-4ce8-8c94-0b50e66318e2 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/7554e5e4-16a9-4728-b104-82b53224e419> .
+
+<https://w3id.org/whow/data/dataset/9a557ca7-04da-452c-9cbe-271af3cfcb85> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "9a557ca7-04da-452c-9cbe-271af3cfcb85 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/f703f344-636b-4457-9768-6707ca8d3eae> .
+
+<https://w3id.org/whow/data/dataset/a0e29f1a-b88a-4b23-bca4-4877a622ecce> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "a0e29f1a-b88a-4b23-bca4-4877a622ecce - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/d55b5c66-d5d2-453d-a5da-6657be27d9ae> .
+
+<https://w3id.org/whow/data/dataset/cb1460c2-6314-4a86-8016-63502dcd60dd> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "cb1460c2-6314-4a86-8016-63502dcd60dd - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/ac289f4e-0a13-40ac-aa00-8ea92e9d6d56> .
+
+<https://w3id.org/whow/data/dataset/cc934db2-d0c8-4aaa-b118-935de0542222> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "cc934db2-d0c8-4aaa-b118-935de0542222 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/6444ca05-470f-4df3-901e-dee5bbb24579> .
+
+<https://w3id.org/whow/data/dataset/cd31bd86-1424-41ca-b30f-96ef1f0f1d23> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "cd31bd86-1424-41ca-b30f-96ef1f0f1d23 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/b407ea59-de46-493e-970a-1c70587e7628> .
+
+<https://w3id.org/whow/data/dataset/d322ca43-63ce-4b25-bc98-fc82c81ce40e> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "d322ca43-63ce-4b25-bc98-fc82c81ce40e - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/c6a966b3-7b39-4b3a-af60-549f6a62de27> .
+
+<https://w3id.org/whow/data/dataset/d5c38153-47ce-4dad-9b5f-db5fa314de87> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "d5c38153-47ce-4dad-9b5f-db5fa314de87 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/7875ba0b-5dd9-4d2b-9922-fc5d9adaba22> .
+
+<https://w3id.org/whow/data/dataset/d769bdd8-cdea-409f-badb-95097438fbbd> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "d769bdd8-cdea-409f-badb-95097438fbbd - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/92f24a2a-9dca-4ea0-b05c-ce8b688aeb28> .
+
+<https://w3id.org/whow/data/dataset/df47ee27-033e-44af-b5b1-c171f1bacf32> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "df47ee27-033e-44af-b5b1-c171f1bacf32 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/709b23a3-005b-4651-9d1c-7da7bf4e4b1b> .
+
+<https://w3id.org/whow/data/dataset/e96cd1aa-c812-452f-8599-59ac93660728> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "e96cd1aa-c812-452f-8599-59ac93660728 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/0f1c380b-1bce-4aae-b283-70a29dab2993> .
+
+<https://w3id.org/whow/data/dataset/eece44ba-63c9-4985-a53c-cf419f2ed96d> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "eece44ba-63c9-4985-a53c-cf419f2ed96d - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/96f62676-6567-49ca-80b6-707d9565a655> .
+
+<https://w3id.org/whow/data/dataset/f046c5ba-c81f-4dad-b879-ab7477e62723> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "f046c5ba-c81f-4dad-b879-ab7477e62723 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/aed89972-e34c-4305-9ea3-f8a602dd354a> .
+
+<https://w3id.org/whow/data/dataset/f59d929d-6ee4-4e78-9ac8-a3125d887be4> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "f59d929d-6ee4-4e78-9ac8-a3125d887be4 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/85c7579c-0ccc-4110-9624-5be902dd3082> .
+
+<https://w3id.org/whow/data/dataset/f745cfc8-7570-4b30-af52-def293280539> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "f745cfc8-7570-4b30-af52-def293280539 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/d77116ba-3ad8-4d42-bc39-451dde9ba0d1> .
+
+<https://w3id.org/whow/data/dataset/fb30a4f5-e54b-44ce-8b9c-52bbe6dcf059> a dcat:Dataset ;
+    dcterms:description "ERCC dataset - dataset 0" ;
+    dcterms:title "fb30a4f5-e54b-44ce-8b9c-52bbe6dcf059 - dataset 0" ;
+    dcat:distribution <https://w3id.org/whow/data/distribution/e2e38b5a-f9e3-4af5-9b01-db74be6f6db1> .
+
+<https://w3id.org/whow/data/distribution/02a5ba7c-fafb-401a-9f8b-22e4ba3bdb86> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/8c32a34c-8e0e-418a-bfd9-f41cf532477b>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/06db2ec2-925a-492b-a040-d314aae7d388> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/17cfe0da-74b9-47ff-8a69-8fb526aa52fa>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/0f1c380b-1bce-4aae-b283-70a29dab2993> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/84c98413-6b21-4cd6-8589-a6d3e7bea455>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/212ae908-5db3-4c86-b301-333269bb0bab> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/f964c804-a17a-4671-bcf1-75980086d4cc>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/22efa3d5-368f-48fb-881b-ed9eab36ed54> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/dc35ffbe-a0fd-43a0-88b6-5ac2b4b95705>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/39cd2c36-6dc9-4874-a36e-4dce45f9dbc7> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/9db7a00c-9221-465f-9b7c-38ac618416d2>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/40be415e-8b2d-4197-8c5c-cbf6194c1536> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/50d449d4-7206-494f-9554-38a8f48db7d4>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/41d04cbf-73fe-44ee-b585-1fd5f70df0c8> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/10728a29-3c1a-4f99-8197-7d19c916b98d>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/4494018a-bd0a-4c6b-994d-7ea68dc3d946> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/ccee4dd5-4b5e-4390-8cb6-3c161e9e9ff3>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/47e23870-9e77-464d-a411-5979c7255c0c> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/a2d702e4-9984-44e2-85ca-e829c7ec3451>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/4b737cd6-b7d1-4c4f-8d8f-120a9a726c13> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/ce1d542e-e75b-4d6a-a19b-45bb77363e0f>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/53352d43-0c35-4139-bd3d-a01f23d0cea3> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/e4add956-717f-4587-b4f9-fd0c9591388f>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/570daef7-d58f-4e52-bbc2-0222948b9ec3> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/85dcf29f-5384-4eeb-91ad-1f37873d863c>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/62e0eb5a-9ea9-4a28-a09b-bd60b2a2aa7b> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/63ea4e42-a93d-4e49-80cc-2a3e631b3865>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/6444ca05-470f-4df3-901e-dee5bbb24579> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/6e3683fb-591a-4316-8ed6-872dcb7820e8>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/709b23a3-005b-4651-9d1c-7da7bf4e4b1b> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/5132ce58-e958-4acb-adff-64bc54161e0c>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/7554e5e4-16a9-4728-b104-82b53224e419> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/fbb410b7-8278-4b81-a55d-350bc0a9bb0a>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/785d41a1-8094-45ea-87cb-5ffe96d20952> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/fdc5f33b-32d5-4f52-971e-9e87c06059d5>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/7875ba0b-5dd9-4d2b-9922-fc5d9adaba22> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/7702bd9c-37e3-49a3-9dbe-a40e2e710d38>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/7a80301b-1ee7-40a2-9713-c6c2fce65207> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/1afe6dc6-a326-46fa-938b-8c22e4d3c8ae>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/85c7579c-0ccc-4110-9624-5be902dd3082> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/aeede3ec-0a9a-4c38-a95b-f994363bb30f>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/8a15024a-ffcb-4a3e-8b9c-98dffe0d8741> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/98ec7348-90af-476c-a424-6bff67d62d3a>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/8cd8b072-f664-4b04-891f-3a33f47780bd> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/44eb32c2-cab7-4081-b6cf-ea6c49cc7934>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/92f24a2a-9dca-4ea0-b05c-ce8b688aeb28> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/5f7f7b5f-0f2a-44c3-8c79-e53b9067e867>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/96f62676-6567-49ca-80b6-707d9565a655> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/318af20e-fedd-498c-9557-d04d1ca4f604>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/984fcf58-eefa-4723-93f8-6960f244c691> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/1700ab37-1034-4ff4-b8eb-2337361de5bb>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/9d63625e-1c86-48fd-851b-c41ea1b08b03> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/20faff44-e9fd-4446-a7c4-2722da88f985>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/ac289f4e-0a13-40ac-aa00-8ea92e9d6d56> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/f5420bec-88cc-4614-a61f-1aa4dd7aacf7>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/aed89972-e34c-4305-9ea3-f8a602dd354a> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/64cf9e16-6d82-4a60-a384-0b38422dd3a0>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/b407ea59-de46-493e-970a-1c70587e7628> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/d6998d28-223b-49ec-a445-af07f5ebac87>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/c6a966b3-7b39-4b3a-af60-549f6a62de27> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/286978cc-5f3a-4c6d-a8c3-67829dc7906a>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/ca155d42-2f8c-44a8-baf6-724ec9fa0446> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/53c9d52d-8bee-4717-8386-e0c25f162be9>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/cef57a8c-624c-42f4-9110-1a5fcee506ee> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/dc119eed-681d-4d9b-a6d3-5be6b112ef2e>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/cf026f1b-63e1-466c-860f-49e7b1026d0f> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/6548d298-afb0-4c40-a32a-a239f7bda4b8>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/d55b5c66-d5d2-453d-a5da-6657be27d9ae> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/34639821-bb77-456c-823d-40244d132481>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/d77116ba-3ad8-4d42-bc39-451dde9ba0d1> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/89e286bd-8724-40e9-9597-534434b59737>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/e26e25ac-1a05-43f6-a425-925697d37f80> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/74ca5dc1-0242-41ac-8226-1f23e297a814>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/e2e38b5a-f9e3-4af5-9b01-db74be6f6db1> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/cc9d4be2-14c9-4e72-aa7e-25432d5741c1>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/e3256206-7afb-49c4-aff9-99f22598e921> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/e1e7e10c-39fb-4447-8b24-fc8081742131>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/e79455d5-ce31-4440-a4e4-51215efe375a> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/895387ac-0903-44c4-af6e-ebc299ca2c51>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/f703f344-636b-4457-9768-6707ca8d3eae> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/198fcf3b-17e6-4fca-9e2e-a2c221850881>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/fc655ba5-b1b5-4764-a0fa-dd0c47257f21> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <0.0.0.0:8000/ingestion/9bbc7aff-11ed-446d-8ddc-c7f8e8bea856>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/fc6e7fe9-9175-4ee4-9bfd-ef40ef01db46> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://127.0.0.1:8000/ingestion/d98dce5e-2d69-43cb-b4fd-ac969bdedde7>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+
+<https://w3id.org/whow/data/distribution/fd59b515-e526-4163-8c12-fbe08f1ef028> a dcat:Distribution ;
+    dcterms:identifier "ercc_distr" ;
+    dcat:accessURL <http://localhost:8000/ingestion/d4cf54d2-94ba-42b3-8e6c-70b3146bf312>,
+        <https://erccportal.jrc.ec.europa.eu/API/ERCC/EchoFlash/GetPagedItemsAsync?ItemsCurrentPageIndex=1&ItemsPageSize=10&Filter%5BHazardTypes%5D%5B%5D=EP&Filter%5BStatus%5D%5B%5D=Published&Filter%5BContinent%5D=&Filter%5BDateFrom%5D=&Filter%5BDateTo%5D=&Filter%5BIsMasterEvent%5D=> ;
+    dcat:mediaType <https://w3id.org/whow/onto/flow/application-json> .
+

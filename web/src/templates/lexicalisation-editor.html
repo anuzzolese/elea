@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexicalisation Review — ECMO-CORE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Lexicalisation Issue</h1>
+        <p>Collaborative review and refinement of ontology axiom lexicalisations.</p>
+      </div>
+      <div class="actions-inline">
+        <button class="btn">← Back to issues</button>
+        <button class="btn">View axiom context</button>
+        <button class="btn btn-primary">Mark as resolved</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Axiom {{ id }}</h2>
+            <p>Refinement of the natural-language rendering associated with a formal axiom.</p>
+          </div>
+          <div class="panel-body">
+            <!-- div class="badges">
+              <span class="badge badge-formal">FORMAL</span>
+              <span class="badge">subClassOf</span>
+              <span class="badge badge-review">UNDER REVIEW</span>
+              <span class="badge badge-open">OPEN</span>
+            </div -->
+
+            <div class="card">
+              <div class="card-label">Current lexicalisation</div>
+              <p class="lexicalisation">{{ lexicalisation }}</p>
+            </div>
+
+            <div class="card">
+              <div class="card-label">Formal axiom</div>
+              <div class="axiom">{{ axiom }}</div>
+            </div>
+
+            <div class="meta-grid">
+              <div class="meta-box">
+                <span class="k">Status</span>
+                <span class="v">Open</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Priority</span>
+                <span class="v">Normal</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Created by</span>
+                <span class="v">andrea</span>
+              </div>
+              <div class="meta-box">
+                <span class="k">Assigned to</span>
+                <span class="v">editor-team</span>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn" onclick="showTab('edit')">Edit lexicalisation</button>
+              <button class="btn" onclick="showTab('comment')">Add comment</button>
+              <button class="btn" onclick="showTab('suggest')">Suggest revision</button>
+            </div>
+
+            <div id="tab-edit" class="tab-content">
+              <div class="section-title">Edit lexicalisation</div>
+              <textarea>Action is something that happens in time (an event)</textarea>
+              <div class="toolbar">
+                <button class="btn btn-primary">Save edited lexicalisation</button>
+                <button class="btn">Cancel</button>
+              </div>
+            </div>
+
+            <div id="tab-comment" class="tab-content" style="display:none">
+              <div class="section-title">Comment on the lexicalisation</div>
+              <textarea placeholder="Explain what is unclear, inaccurate, too technical, too informal, or semantically misleading."></textarea>
+              <div class="toolbar">
+                <button class="btn btn-primary">Post comment</button>
+              </div>
+            </div>
+
+            <div id="tab-suggest" class="tab-content" style="display:none">
+              <div class="section-title">Suggest an alternative lexicalisation</div>
+              <textarea placeholder="Write a proposed reformulation.">Action is a kind of event.</textarea>
+
+              <div class="field-row" style="margin-top:12px;">
+                <div>
+                  <div class="card-label">Rationale</div>
+                  <textarea placeholder="Explain why the suggestion improves the current lexicalisation.">This formulation is shorter and aligns more directly with the subclass meaning.</textarea>
+                </div>
+                <div>
+                  <div class="card-label">Review metadata</div>
+                  <select>
+                    <option>Minor wording improvement</option>
+                    <option selected>Semantic clarification</option>
+                    <option>Terminology normalisation</option>
+                    <option>Style consistency</option>
+                  </select>
+                  <div style="height:12px;"></div>
+                  <select>
+                    <option>Request review</option>
+                    <option selected>Propose replacement</option>
+                    <option>Open discussion only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <button class="btn btn-primary">Submit suggestion</button>
+              </div>
+            </div>
+
+            <div class="section-title">Discussion and review history</div>
+
+            <div class="activity-item">
+              <div class="activity-type">Comment</div>
+              <div class="activity-top">
+                <span class="activity-author">marta</span>
+                <span class="activity-time">2026-03-20 09:32</span>
+              </div>
+              <div class="activity-text">
+                The current lexicalisation is understandable, but “something that happens in time” is broader than the intended OWL/RDFS meaning and may weaken the subclass relation.
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-type">Suggested change</div>
+              <div class="activity-top">
+                <span class="activity-author">luca</span>
+                <span class="activity-time">2026-03-20 10:11</span>
+              </div>
+              <div class="activity-text">
+                I suggest making the wording more direct and structurally closer to the axiom.
+              </div>
+              <div class="suggestion-box">
+                <div class="suggestion-label">Proposed lexicalisation</div>
+                <div>Action is a kind of event.</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-type">Decision</div>
+              <div class="activity-top">
+                <span class="activity-author">andrea</span>
+                <span class="activity-time">2026-03-20 10:44</span>
+              </div>
+              <div class="activity-text">
+                Kept open for further review because we may want a wording that is both precise and pedagogically accessible.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Issue controls</h2>
+            <p>Track workflow and editorial responsibility.</p>
+          </div>
+          <div class="panel-body">
+            <div class="card-label">Update status</div>
+            <select>
+              <option selected>Open</option>
+              <option>Under review</option>
+              <option>Needs clarification</option>
+              <option>Accepted</option>
+              <option>Rejected</option>
+              <option>Resolved</option>
+            </select>
+
+            <div style="height:12px;"></div>
+
+            <div class="card-label">Assign reviewer</div>
+            <select>
+              <option>editor-team</option>
+              <option>andrea</option>
+              <option>marta</option>
+              <option>luca</option>
+            </select>
+
+            <div style="height:12px;"></div>
+
+            <div class="card-label">Labels</div>
+            <input type="text" value="lexicalisation, clarity, subclassof" />
+
+            <div class="toolbar">
+              <button class="btn btn-primary">Save changes</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top:20px;">
+          <div class="panel-header">
+            <h2>Related issues</h2>
+            <p>Other lexicalisations involving similar patterns.</p>
+          </div>
+          <div class="panel-body">
+            <div class="sidebar-list">
+              <div class="mini-item">
+                <div class="mini-top">
+                  <span class="mini-id">LX-0038</span>
+                  <span class="mini-status">UNDER REVIEW</span>
+                </div>
+                <div class="mini-text">Event is something that occurs in time</div>
+              </div>
+
+              <div class="mini-item">
+                <div class="mini-top">
+                  <span class="mini-id">LX-0039</span>
+                  <span class="mini-status">OPEN</span>
+                </div>
+                <div class="mini-text">Agent participates in an action</div>
+              </div>
+
+              <div class="mini-item">
+                <div class="mini-top">
+                  <span class="mini-id">LX-0041</span>
+                  <span class="mini-status">RESOLVED</span>
+                </div>
+                <div class="mini-text">Task is a kind of description</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top:20px;">
+          <div class="panel-header">
+            <h2>Guidance</h2>
+            <p>Editorial criteria for lexicalisation review.</p>
+          </div>
+          <div class="panel-body">
+            <div class="empty-note">
+              Prefer formulations that are faithful to the formal semantics, concise, and readable for the intended audience. Use comments for critique and suggestions for concrete replacements.
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    function showTab(name) {
+      const tabs = ["edit", "comment", "suggest"];
+      tabs.forEach(tab => {
+        document.getElementById("tab-" + tab).style.display = tab === name ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>

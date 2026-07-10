@@ -1,0 +1,8 @@
+{
+	"dags.folder": "./dagfactory/dags/",
+	"http.endpoint": "http://localhost:5000",
+	"website.airflow.endpoint": "http://localhost:8081",
+	"airflow.endpoint": "http://localhost:8081",
+	"airflow.user": "airflow",
+	"airflow.pwd": "airflow"
+}

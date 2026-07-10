@@ -1,0 +1,38 @@
+[WARN ] 2026-03-23 19:10:45,917 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Closing Sail connection that has been closed
+[WARN ] 2026-03-23 19:10:54,397 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Closing Sail connection that has been closed
+[WARN ] 2026-03-23 19:14:17,085 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Closing Sail connection that has been closed
+[INFO ] 2026-03-24 14:24:56,206 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Incoming update: delete {
+  ?s ?p ?o
+} where {
+    ?s ?p ?o
+} 
+[INFO ] 2026-03-25 16:16:56,734 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Incoming update: PREFIX flow: <https://w3id.org/whow/onto/flow/>
+DELETE { <https://example.org/resource/workflow/idx/step/1_data-acquisition> flow:hasBoundService <https://example.org/resource/service/extractor> }
+INSERT {<https://example.org/resource/workflow/idx/step/1_data-acquisition> flow:hasBoundService <https://w3id.org/whow/onto/flow/ingestion> }
+WHERE
+  { <https://example.org/resource/workflow/idx/step/1_data-acquisition> flow:hasBoundService <https://example.org/resource/service/extractor>
+  } 
+[INFO ] 2026-03-25 16:18:12,847 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Incoming update: PREFIX flow: <https://w3id.org/whow/onto/flow/>
+DELETE { <https://example.org/resource/workflow/idx/step/2_triplification>
+flow:hasBoundService
+<https://example.org/resource/service/triplifier>}
+INSERT {<https://example.org/resource/workflow/idx/step/2_triplification>
+flow:hasBoundService
+<https://w3id.org/whow/onto/flow/mapping> }
+WHERE
+  { <https://example.org/resource/workflow/idx/step/2_triplification>
+flow:hasBoundService
+<https://example.org/resource/service/triplifier>
+  } 
+[INFO ] 2026-03-25 16:19:15,142 [repositories/workflows | c.o.t.m.MonitorRepositoryConnection] Incoming update: PREFIX flow: <https://w3id.org/whow/onto/flow/>
+DELETE { <https://example.org/resource/workflow/idx/step/3_storage>
+flow:hasBoundService
+<https://example.org/resource/service/loader>}
+INSERT {<https://example.org/resource/workflow/idx/step/3_storage>
+flow:hasBoundService
+<https://w3id.org/whow/onto/flow/storing> }
+WHERE
+  { <https://example.org/resource/workflow/idx/step/3_storage>
+flow:hasBoundService
+<https://example.org/resource/service/loader>
+  } 

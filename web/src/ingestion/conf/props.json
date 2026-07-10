@@ -1,0 +1,5 @@
+{
+	"data.folder": "./ingestion/data/",
+	"meta.folder": "./ingestion/meta/",
+	"data.catalogue.graph_path": "./ingestion/meta/catalog.ttl"
+}

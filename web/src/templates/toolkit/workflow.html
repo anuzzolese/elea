@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow configurations — ELEA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Workflow configurations</h1>
+        <p>
+          View all executable configurations associated with this workflow.
+          Each configuration can be opened, managed, or removed.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <a href="{{ url_for('workflows') }}" class="btn">← Back to workflow</a>
+        <a href="{{ url_for('workflow_configuration_create', workflow_id=workflow.workflow_id) }}" class="btn btn-primary">+ New configuration</a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="layout">
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Workflow information</h2>
+            <p>Context for the configurations listed in this page.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="badges">
+              <span class="badge">{{ workflow.workflow_id }}</span>
+              <span class="badge badge-formal">FLOW workflow</span>
+              <span class="badge">Plan</span>
+              <span class="badge">{{ workflow.status or 'draft' }}</span>
+            </div>
+
+            <div class="meta-list">
+              <div class="meta-item">
+                <div class="meta-label">Workflow name</div>
+                <div class="meta-value">{{ workflow.name }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Description</div>
+                <div class="meta-value">{{ workflow.description or 'No description provided.' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Workflow URI</div>
+                <div class="meta-value mono">{{ workflow.uri or '—' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Number of steps</div>
+                <div class="meta-value">{{ workflow.activities if workflow.activities is not none else '—' }}</div>
+              </div>
+
+              <div class="meta-item">
+                <div class="meta-label">Available configurations</div>
+                <div class="meta-value">
+                    {% if workflow.configurations %}
+                    {{ workflow.configurations|length }}
+                    {% else %}
+                    0
+                    {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Available configurations</h2>
+            <p>Each configuration represents an executable setup for this workflow.</p>
+          </div>
+
+          <div class="panel-body">
+            {% if workflow.configurations %}
+              <div class="config-list">
+                {% for config in workflow.configurations %}
+                  <div class="config-card">
+                    <div class="config-top">
+                      <div>
+                        <div class="config-id">{{ config.id }}</div>
+                        <div class="config-name">{{ config.name }}</div>
+                      </div>
+
+                      <div class="badges">
+                        <span class="badge">Configuration</span>
+                        {% if config.status %}
+                          <span class="badge">{{ config.status }}</span>
+                        {% endif %}
+                      </div>
+                    </div>
+
+                    <div class="config-desc">
+                      {{ config.description or 'No description provided.' }}
+                    </div>
+
+                    <div class="config-meta">
+                      <div>Created by: {{ config.creator or '—' }}</div>
+                      <div>Updated: {{ config.updated_at or '—' }}</div>
+                      <div>DAG ID: {{ config.dag_id or '—' }}</div>
+                      <div>Executions: {{ config.executions_count if config.executions_count is not none else '—' }}</div>
+                    </div>
+
+                    <div class="config-actions">
+                      <a
+                        href="{{ url_for('workflow_configuration_detail', workflow_id=workflow.workflow_id, config_id=config.id) }}"
+                        class="btn"
+                      >
+                        Open
+                      </a>
+
+                      <a
+                        href="{{ url_for('workflow_configuration_delete_confirm', workflow_id=workflow.workflow_id, config_id=config.id) }}"
+                        class="btn"
+                      >
+                        Delete
+                      </a>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="empty-state">
+                <p>No configurations are currently available for this workflow.</p>
+                <p style="margin-top:12px;">
+                  <a href="{{ url_for('workflow_configuration_create', workflow_id=workflow.workflow_id) }}" class="btn btn-primary">
+                    Create the first configuration
+                  </a>
+                </p>
+              </div>
+            {% endif %}
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

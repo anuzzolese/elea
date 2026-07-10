@@ -1,0 +1,9 @@
+{
+    "data": [
+        {
+            "id": "ercc_distr",
+            "filename": "8fc48bf0-e803-4a3c-af4f-2a5fd8a59ae4",
+            "uri": "0.0.0.0:8000/ingestion/198fcf3b-17e6-4fca-9e2e-a2c221850881"
+        }
+    ]
+}

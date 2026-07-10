@@ -1,0 +1,50 @@
+<http://example.org/resource/episode/30712> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "23.68764"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29538> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "46.1996155"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30687> <http://www.w3.org/2000/01/rdf-schema#label> "Bangladesh - Measles outbreak" .
+<http://example.org/resource/episode/29637> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "-4.03478861"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30712> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "90.3510056"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29538> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/29775> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "-72.3395928"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30687> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "23.68764"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30027> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "40.4930573"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30687> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "90.3510056"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30027> <http://www.w3.org/2000/01/rdf-schema#label> "Ethiopia - Marburg virus disease outbreak, update" .
+<http://example.org/resource/episode/29997> <http://purl.org/ecmo/core#episodeStartTime> "2025-11-17T12:17:46.573000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/30738> <http://www.w3.org/2000/01/rdf-schema#label> "Bangladesh - Measles outbreak, update" .
+<http://example.org/resource/episode/29986> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/30027> <http://purl.org/ecmo/core#episodeStartTime> "2025-11-21T12:35:05.187000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29986> <http://purl.org/ecmo/core#episodeStartTime> "2025-11-14T12:20:20.323000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29637> <http://purl.org/ecmo/core#episodeStartTime> "2025-09-08T12:13:44.897000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29711> <http://www.w3.org/2000/01/rdf-schema#label> "Ethiopia - Cholera outbreak" .
+<http://example.org/resource/episode/29637> <http://www.w3.org/2000/01/rdf-schema#label> "Democratic Republic of the Congo - Ebola outbreak" .
+<http://example.org/resource/episode/29997> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "9.148086"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30712> <http://purl.org/ecmo/core#episodeStartTime> "2026-04-10T12:15:31.560000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29997> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/29775> <http://www.w3.org/2000/01/rdf-schema#label> "Haiti - Cholera outbreak " .
+<http://example.org/resource/episode/29637> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/30738> <http://purl.org/ecmo/core#episodeStartTime> "2026-04-16T11:54:53.383000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29986> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "9.148086"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29637> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "21.7550278"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30027> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "9.148086"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29986> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "40.4930573"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29538> <http://www.w3.org/2000/01/rdf-schema#label> "Somalia - Diphtheria outbreak " .
+<http://example.org/resource/episode/30738> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/29986> <http://www.w3.org/2000/01/rdf-schema#label> "Ethiopia - Suspected viral haemorrhagic fever outbreak" .
+<http://example.org/resource/episode/29538> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "5.152149"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29997> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "40.4930573"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29775> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/30687> <http://purl.org/ecmo/core#episodeStartTime> "2026-04-07T11:31:42.417000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/30027> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/29711> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/30738> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "23.68764"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29775> <http://purl.org/ecmo/core#episodeStartTime> "2025-10-02T12:16:32.560000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29711> <http://purl.org/ecmo/core#episodeStartTime> "2025-09-22T12:29:54.483000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29775> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "18.547327"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/29711> <http://www.w3.org/2003/01/geo/wgs84_pos#lat> "9.148086"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30738> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "90.3510056"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30712> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .
+<http://example.org/resource/episode/30712> <http://www.w3.org/2000/01/rdf-schema#label> "Bangladesh - Measles outbreak" .
+<http://example.org/resource/episode/29538> <http://purl.org/ecmo/core#episodeStartTime> "2025-08-20T11:43:38.410000"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<http://example.org/resource/episode/29997> <http://www.w3.org/2000/01/rdf-schema#label> "Ethiopia - Marburg virus disease outbreak" .
+<http://example.org/resource/episode/29711> <http://www.w3.org/2003/01/geo/wgs84_pos#long> "40.4930573"^^<http://www.w3.org/2001/XMLSchema#decimal> .
+<http://example.org/resource/episode/30687> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://purl.org/ecmo/core#Episode> .

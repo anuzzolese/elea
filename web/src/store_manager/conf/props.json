@@ -1,0 +1,5 @@
+{
+	"store.url": "http://localhost:7200",
+	"store.repository": "workflows",
+	"graph.folder": "./store_manager/graphs"
+}
