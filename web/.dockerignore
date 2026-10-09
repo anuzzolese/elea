@@ -1,0 +1,7 @@
+src/**/__pycache__
+src/**/*.pyc
+src/ingestion/data/*
+src/ingestion/meta/*
+src/store_manager/graphs/*
+src/triplifier/graphs/*
+src/triplifier/rml/*

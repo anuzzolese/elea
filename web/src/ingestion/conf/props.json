@@ -1,0 +1,6 @@
+{
+  "data.folder": "./ingestion/data/",
+  "meta.folder": "./ingestion/meta/",
+  "data.catalogue.graph_path": "./ingestion/meta/catalog.ttl",
+  "ingestion.public_base_url": "http://127.0.0.1:8000"
+}

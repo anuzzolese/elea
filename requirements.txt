@@ -1,0 +1,4 @@
+# Dependencies required by the ELEA Airflow DAG factory.
+rdflib==6.3.2
+websockets==11.0.2
+requests==2.32.5

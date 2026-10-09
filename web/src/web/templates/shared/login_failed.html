@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login failed — ECMO-CORE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+<body class="auth-page">
+  <div class="error-shell">
+    <div class="error-header">
+      <div class="eyebrow">Authentication error</div>
+      <h1>Login failed</h1>
+      <p>The username or password you entered is not valid.</p>
+    </div>
+
+    <div class="error-body">
+      <div class="error-box">
+        Access could not be granted. Please verify your credentials and try again.
+      </div>
+
+      <div class="error-meta">
+        AUTH · LOGIN FAILURE · INVALID CREDENTIALS
+      </div>
+
+      <div class="actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Try again</a>
+        <a href="/" class="btn btn-secondary">Return to home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

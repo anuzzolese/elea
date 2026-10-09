@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    {% if mode == 'create' %}Create configuration{% elif mode == 'edit' %}Edit configuration{% else %}Configuration details{% endif %} — ELEA
+  </title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+
+{% set is_create = mode|default('create') == 'create' %}
+{% set is_edit = mode|default('create') == 'edit' %}
+{% set is_view = mode|default('create') == 'view' %}
+{% set is_editable = is_create or is_edit %}
+{% set cfg = configuration if configuration is defined and configuration else None %}
+
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>
+          {% if is_create %}
+            Create workflow configuration
+          {% elif is_edit %}
+            Edit workflow configuration
+          {% else %}
+            Workflow configuration details
+          {% endif %}
+        </h1>
+        <p>
+          {% if is_view %}
+            Inspect this executable configuration. Switch to edit mode to modify it, or run it as an Apache Airflow DAG.
+          {% else %}
+            Define an executable configuration for the selected workflow. Each configuration can be run independently as an Apache Airflow DAG.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <a href="{{ url_for('workflow_detail', workflow_id=workflow.id) }}" class="btn">← Back to workflow</a>
+
+        {% if is_view and cfg %}
+          <a
+            href="{{ url_for('workflow_configuration_detail', mode='edit', workflow_id=workflow.id, configuration_id=cfg.config_id) }}"
+            class="btn"
+          >
+            Edit configuration
+          </a>
+
+          <a
+            href="{{ url_for('workflow_configuration_execute', workflow_id=workflow.id, configuration_id=cfg.config_id) }}"
+            class="btn"
+          >
+            Run configuration
+          </a>
+
+          <!-- form
+            method="POST"
+            class="inline-form"
+          >
+            <button type="submit" class="btn btn-primary">Run configuration</button>
+          </form -->
+        {% endif %}
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>
+              {% if is_create %}
+                Configuration form
+              {% elif cfg %}
+                {{ cfg.name }}
+              {% else %}
+                Configuration
+              {% endif %}
+            </h2>
+            <p>Attach a concrete execution setup to the abstract workflow plan.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="badges">
+              <span class="badge">{{ workflow.id }}</span>
+              <span class="badge badge-formal">FLOW workflow</span>
+              <span class="badge">Configuration</span>
+              <span class="badge">Airflow-ready</span>
+              {% if is_view %}<span class="badge">Read-only</span>{% endif %}
+              {% if is_edit %}<span class="badge badge-review">Edit mode</span>{% endif %}
+            </div>
+
+            {% if is_create %}
+              {% set form_action = url_for('workflow_configuration_create', workflow_id=workflow.id) %}
+            {% elif is_edit and cfg %}
+              {% set form_action = url_for('workflow_configuration_detail', workflow_id=workflow.id, configuration_id=cfg.config_id) %}
+            {% else %}
+              {% set form_action = '#' %}
+            {% endif %}
+
+            <form method="POST" action="{{ form_action }}">
+              <div class="section-card">
+                <div class="section-card-header">
+                  <h3>Metadata</h3>
+                  <p>Basic identification and description of this executable configuration.</p>
+                </div>
+
+                <div class="section-card-body">
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="config_id">Configuration ID</label>
+                      <input
+                        id="config_id"
+                        name="id"
+                        type="text"
+                        required
+                        value="{{ cfg.config_id if cfg else (form_data.id if form_data else '') }}"
+                        {% if not is_create %}readonly{% endif %}
+                        {% if is_view %}disabled{% endif %}
+                      >
+                    </div>
+
+                    <div class="field">
+                      <label for="config_name">Name</label>
+                      <input
+                        id="config_name"
+                        name="name"
+                        type="text"
+                        required
+                        value="{{ cfg.name if cfg else (form_data.name if form_data else '') }}"
+                        {% if is_view %}disabled{% endif %}
+                      >
+                    </div>
+
+                    <div class="field full">
+                      <label for="config_description">Description</label>
+                      <textarea
+                        id="config_description"
+                        name="description"
+                        {% if is_view %}disabled{% endif %}
+                      >{{ cfg.description if cfg else (form_data.description if form_data else '') }}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {% for activity in activities %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/ingestion' %}
+                  {% set ingestion = cfg.ingestion if cfg and cfg.ingestion else {} %}
+                  {% set distributions = ingestion.distributions if ingestion.distributions is defined and ingestion.distributions else [{}] %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Data ingestion</h3>
+                      <p>Describe the endpoint, dataset metadata, and one or more input distributions.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field-grid">
+                        <div class="field full">
+                          <label for="ingestion_endpoint">Endpoint</label>
+                          <input
+                            class="mono-input"
+                            id="ingestion_endpoint"
+                            name="ingestion-endpoint"
+                            type="text"
+                            required
+                            placeholder="ws://web:8765/ingestion"
+                            value="{{ ingestion.endpoint|default('') }}"
+                            {% if is_view %}disabled{% endif %}
+                          >
+                        </div>
+
+                        <div class="field">
+                          <label for="dataset_title">Dataset title</label>
+                          <input
+                            id="dataset_title"
+                            name="ingestion-dataset-title"
+                            type="text"
+                            required
+                            value="{{ ingestion.dataset_title|default('') }}"
+                            {% if is_view %}disabled{% endif %}
+                          >
+                        </div>
+
+                        <div class="field full">
+                          <label for="dataset_description">Dataset description</label>
+                          <textarea
+                            id="dataset_description"
+                            name="ingestion-dataset-description"
+                            {% if is_view %}disabled{% endif %}
+                          >{{ ingestion.dataset_description|default('') }}</textarea>
+                        </div>
+                      </div>
+
+                      <div class="sublist" id="distribution-list">
+                        {% for d in distributions %}
+                          <div class="nested-card distribution-card">
+                            <div class="nested-card-title">
+                              <span>Distribution #{{ loop.index }}</span>
+                              {% if is_editable and not loop.first %}
+                                <button type="button" class="btn btn-danger" onclick="this.closest('.distribution-card').remove()">Remove</button>
+                              {% endif %}
+                            </div>
+
+                            <div class="field-grid">
+                              <div class="field">
+                                <label>Data file ID</label>
+                                <input
+                                  name="ingestion-data-file-id[]"
+                                  type="text"
+                                  required
+                                  value="{{ d.data_file_id|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+
+                              <div class="field">
+                                <label>Data file type</label>
+                                <select name="ingestion-data-file-type[]" required {% if is_view %}disabled{% endif %}>
+                                  <option value="">Choose...</option>
+                                  <option value="text/csv" {% if d.data_file_type|default('') == 'text/csv' %}selected{% endif %}>CSV</option>
+                                  <option value="text/tab-separated-values" {% if d.data_file_type|default('') == 'text/tab-separated-values' %}selected{% endif %}>TSV</option>
+                                  <option value="application/json" {% if d.data_file_type|default('') == 'application/json' %}selected{% endif %}>JSON</option>
+                                  <option value="application/xml" {% if d.data_file_type|default('') == 'application/xml' %}selected{% endif %}>XML</option>
+                                </select>
+                              </div>
+
+                              <div class="field full">
+                                <label>Access URL</label>
+                                <input
+                                  class="mono-input"
+                                  name="ingestion-data-file-url[]"
+                                  type="text"
+                                  required
+                                  placeholder="https://someurl.foo"
+                                  value="{{ d.access_url|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+                            </div>
+                          </div>
+                        {% endfor %}
+                      </div>
+
+                      {% if is_editable %}
+                        <div class="toolbar">
+                          <button type="button" class="btn" onclick="addDistribution()">+ Add distribution</button>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/preprocessing' %}
+                  {% set preprocessing = cfg.preprocessing if cfg and cfg.preprocessing else {} %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Data preprocessing</h3>
+                      <p>Configure the preprocessing service endpoint.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field">
+                        <label for="preprocessing_endpoint">Endpoint</label>
+                        <input
+                          class="mono-input"
+                          id="preprocessing_endpoint"
+                          name="preprocessing-endpoint"
+                          type="text"
+                          required
+                          placeholder="ws://host.docker.internal:8765/preprocessing"
+                          value="{{ preprocessing.endpoint|default('') }}"
+                          {% if is_view %}disabled{% endif %}
+                        >
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/mapping' %}
+                  {% set triplification = cfg.triplification if cfg and cfg.triplification else {} %}
+                  {% set graph_mappings = triplification.graph_mappings if triplification.graph_mappings is defined and triplification.graph_mappings else [{}] %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Triplification</h3>
+                      <p>Define graph mappings and one or more RML descriptors for each graph.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field">
+                        <label for="triplification_endpoint">Endpoint</label>
+                        <input
+                          class="mono-input"
+                          id="triplification_endpoint"
+                          name="triplification-endpoint"
+                          type="text"
+                          required
+                          placeholder="ws://web:8765/mapping"
+                          value="{{ triplification.endpoint|default('') }}"
+                          {% if is_view %}disabled{% endif %}
+                        >
+                      </div>
+
+                      <div class="sublist" id="graph-list">
+                        {% for gm in graph_mappings %}
+                          {% set graph_index = loop.index0 %}
+                          {% set rmls = gm.rml_descriptors if gm.rml_descriptors is defined and gm.rml_descriptors else [''] %}
+
+                          <div class="nested-card graph-card">
+                            <div class="nested-card-title">
+                              <span>Graph mapping #{{ loop.index }}</span>
+                              {% if is_editable and not loop.first %}
+                                <button type="button" class="btn btn-danger" onclick="removeGraph(this)">Remove graph</button>
+                              {% endif %}
+                            </div>
+
+                            <div class="field-grid">
+                              <div class="field full">
+                                <label>Graph ID</label>
+                                <input
+                                  name="triplification-graph-id[]"
+                                  type="text"
+                                  required
+                                  value="{{ gm.graph_id|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+                            </div>
+
+                            <div class="sublist rml-list">
+                              {% for rml in rmls %}
+                                <div class="nested-card rml-card">
+                                  <div class="nested-card-title">
+                                    <span>RML descriptor #{{ loop.index }}</span>
+                                    {% if is_editable and not loop.first %}
+                                      <button type="button" class="btn btn-danger" onclick="this.closest('.rml-card').remove()">Remove</button>
+                                    {% endif %}
+                                  </div>
+
+                                  <div class="field">
+                                    <label>RML descriptor</label>
+                                    <input
+                                      class="mono-input"
+                                      name="triplification-rml[{{ graph_index }}][]"
+                                      type="text"
+                                      required
+                                      placeholder="http://someuri.foo"
+                                      value="{{ rml }}"
+                                      {% if is_view %}disabled{% endif %}
+                                    >
+                                  </div>
+                                </div>
+                              {% endfor %}
+                            </div>
+
+                            {% if is_editable %}
+                              <div class="toolbar">
+                                <button type="button" class="btn" onclick="addRml(this)">+ Add RML descriptor</button>
+                                <button type="button" class="btn btn-danger" onclick="removeGraph(this)">Remove graph</button>
+                              </div>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+
+                      {% if is_editable %}
+                        <div class="toolbar">
+                          <button type="button" class="btn" onclick="addGraph()">+ Add graph mapping</button>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/metadating' %}
+                  {% set metadating = cfg.metadating if cfg and cfg.metadating else {} %}
+                  {% set meta_configs = metadating.configs if metadating.configs is defined and metadating.configs else [{}] %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Metadating</h3>
+                      <p>Associate graph-level metadata resources and configuration files.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field">
+                        <label for="metadating_endpoint">Endpoint</label>
+                        <input
+                          class="mono-input"
+                          id="metadating_endpoint"
+                          name="metadating-endpoint"
+                          type="text"
+                          required
+                          placeholder="ws://host.docker.internal:8765/metadating"
+                          value="{{ metadating.endpoint|default('') }}"
+                          {% if is_view %}disabled{% endif %}
+                        >
+                      </div>
+
+                      <div class="sublist" id="metadating-list">
+                        {% for mc in meta_configs %}
+                          <div class="nested-card metadating-card">
+                            <div class="nested-card-title">
+                              <span>Metadata config #{{ loop.index }}</span>
+                              {% if is_editable and not loop.first %}
+                                <button type="button" class="btn btn-danger" onclick="this.closest('.metadating-card').remove()">Remove</button>
+                              {% endif %}
+                            </div>
+
+                            <div class="field-grid">
+                              <div class="field">
+                                <label>Graph ID</label>
+                                <input
+                                  name="metadating-graph-id[]"
+                                  type="text"
+                                  required
+                                  value="{{ mc.graph_id|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+
+                              <div class="field">
+                                <label>Dataset ID</label>
+                                <input
+                                  class="mono-input"
+                                  name="metadating-dataset-id[]"
+                                  type="text"
+                                  required
+                                  value="{{ mc.dataset_id|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+
+                              <div class="field">
+                                <label>Distribution ID</label>
+                                <input
+                                  class="mono-input"
+                                  name="metadating-distribution-id[]"
+                                  type="text"
+                                  required
+                                  value="{{ mc.distribution_id|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+
+                              <div class="field">
+                                <label>INI configuration file</label>
+                                <input
+                                  class="mono-input"
+                                  name="metadating-config[]"
+                                  type="text"
+                                  required
+                                  value="{{ mc.config_file|default('') }}"
+                                  {% if is_view %}disabled{% endif %}
+                                >
+                              </div>
+                            </div>
+                          </div>
+                        {% endfor %}
+                      </div>
+
+                      {% if is_editable %}
+                        <div class="toolbar">
+                          <button type="button" class="btn" onclick="addMetadating()">+ Add metadata config</button>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/validation' %}
+                  {% set validation = cfg.validation if cfg and cfg.validation else {} %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Validation</h3>
+                      <p>Provide the endpoint for the validation step.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field">
+                        <label for="validation_endpoint">Endpoint</label>
+                        <input
+                          class="mono-input"
+                          id="validation_endpoint"
+                          name="validation-endpoint"
+                          type="text"
+                          required
+                          placeholder="ws://host.docker.internal:8765/validation"
+                          value="{{ validation.endpoint|default('') }}"
+                          {% if is_view %}disabled{% endif %}
+                        >
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+
+                {% if activity.service == 'https://w3id.org/whow/onto/flow/storing' %}
+                  {% set storing = cfg.storing if cfg and cfg.storing else {} %}
+
+                  <div class="section-card">
+                    <div class="section-card-header">
+                      <h3>Data storage</h3>
+                      <p>Provide the endpoint for the triple store where to store the data.</p>
+                    </div>
+
+                    <div class="section-card-body">
+                      <div class="field">
+                        <label for="storing_endpoint">Endpoint</label>
+                        <input
+                          class="mono-input"
+                          id="storing_endpoint"
+                          name="storing-endpoint"
+                          type="text"
+                          required
+                          placeholder="ws://web:8765/triplestore"
+                          value="{{ storing.endpoint|default('') }}"
+                          {% if is_view %}disabled{% endif %}
+                        >
+                      </div>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+
+              <div class="toolbar" style="margin-top: 18px;">
+                {% if is_editable %}
+                  <button type="submit" class="btn btn-primary">
+                    {% if is_create %}Save configuration{% else %}Save changes{% endif %}
+                  </button>
+                {% endif %}
+
+                <a
+                  href="{% if is_view %}{{ url_for('workflow_detail', workflow_id=workflow.id) }}{% else %}{{ url_for('workflow_detail', workflow_id=workflow.id) }}{% endif %}"
+                  class="btn"
+                >
+                  {% if is_view %}Back to configurations{% else %}Cancel{% endif %}
+                </a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Workflow context</h2>
+            <p>The configuration is attached to this workflow.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="side-block">
+              <h3>{{ workflow.name }}</h3>
+              <p>{{ workflow.description or 'No workflow description provided.' }}</p>
+            </div>
+
+            <div class="side-block">
+              <h3>Identifiers</h3>
+              <p><span class="mono">Workflow ID:</span> {{ workflow.id }}</p>
+              <p><span class="mono">Workflow URI:</span> {{ workflow.uri or '—' }}</p>
+              {% if cfg %}
+                <p><span class="mono">Configuration ID:</span> {{ cfg.config_id }}</p>
+              {% endif %}
+            </div>
+
+            <div class="side-block">
+              <h3>Execution model</h3>
+              <ul>
+                <li>One workflow may have multiple configurations.</li>
+                <li>Each configuration can be executed independently.</li>
+                <li>Each execution corresponds to an Airflow DAG instantiation.</li>
+              </ul>
+            </div>
+
+            {% if is_view and cfg %}
+              <div class="side-block">
+                <h3>Configuration actions</h3>
+                <div class="toolbar">
+                  <a
+                    href="{{ url_for('workflow_configuration_detail', mode='edit', workflow_id=workflow.id, configuration_id=cfg.config_id) }}"
+                    class="btn"
+                  >
+                    Edit
+                  </a>
+
+                  <a
+                    href="{{ url_for('workflow_configuration_execute', workflow_id=workflow.id, configuration_id=cfg.config_id) }}"
+                    class="btn"
+                  >
+                    Run
+                  </a>
+
+                  <!-- form
+                    method="GET"
+                    action=""
+
+                    class="inline-form"
+                  >
+                    <button type="submit" class="btn btn-primary">Run</button>
+                  </form -->
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="side-block">
+              <h3>Guidance</h3>
+              <p>
+                Keep configuration IDs stable and expressive. Use separate configurations
+                for different datasets, environments, mappings, or validation policies.
+              </p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  {% if is_editable %}
+  <script>
+    let distributionCounter = document.querySelectorAll(".distribution-card").length || 1;
+    let graphCounter = document.querySelectorAll(".graph-card").length || 1;
+    let metadatingCounter = document.querySelectorAll(".metadating-card").length || 1;
+
+    function addDistribution() {
+      distributionCounter += 1;
+      const list = document.getElementById("distribution-list");
+      const card = document.createElement("div");
+      card.className = "nested-card distribution-card";
+      card.innerHTML = `
+        <div class="nested-card-title">
+          <span>Distribution #${distributionCounter}</span>
+          <button type="button" class="btn btn-danger" onclick="this.closest('.distribution-card').remove()">Remove</button>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Data file ID</label>
+            <input name="ingestion-data-file-id[]" type="text" required>
+          </div>
+          <div class="field">
+            <label>Data file type</label>
+            <select name="ingestion-data-file-type[]" required>
+              <option value="">Choose...</option>
+              <option value="text/csv">CSV</option>
+              <option value="text/tab-separated-values">TSV</option>
+              <option value="application/json">JSON</option>
+              <option value="application/xml">XML</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>Access URL</label>
+            <input class="mono-input" name="ingestion-data-file-url[]" type="text" required placeholder="https://someurl.foo">
+          </div>
+        </div>
+      `;
+      list.appendChild(card);
+    }
+
+    function addGraph() {
+      const graphIndex = document.querySelectorAll(".graph-card").length;
+      graphCounter += 1;
+      const list = document.getElementById("graph-list");
+      const card = document.createElement("div");
+      card.className = "nested-card graph-card";
+      card.innerHTML = `
+        <div class="nested-card-title">
+          <span>Graph mapping #${graphCounter}</span>
+          <button type="button" class="btn btn-danger" onclick="removeGraph(this)">Remove graph</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label>Graph ID</label>
+            <input name="triplification-graph-id[]" type="text" required>
+          </div>
+        </div>
+
+        <div class="sublist rml-list">
+          <div class="nested-card rml-card">
+            <div class="nested-card-title">
+              <span>RML descriptor #1</span>
+            </div>
+            <div class="field">
+              <label>RML descriptor</label>
+              <input class="mono-input" name="triplification-rml[${graphIndex}][]" type="text" required placeholder="http://someuri.foo">
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn" onclick="addRml(this)">+ Add RML descriptor</button>
+          <button type="button" class="btn btn-danger" onclick="removeGraph(this)">Remove graph</button>
+        </div>
+      `;
+      list.appendChild(card);
+    }
+
+    function addRml(button) {
+      const graphCard = button.closest(".graph-card");
+      const graphCards = Array.from(document.querySelectorAll(".graph-card"));
+      const graphIndex = graphCards.indexOf(graphCard);
+      const rmlList = graphCard.querySelector(".rml-list");
+      const count = rmlList.querySelectorAll(".rml-card").length + 1;
+
+      const rmlCard = document.createElement("div");
+      rmlCard.className = "nested-card rml-card";
+      rmlCard.innerHTML = `
+        <div class="nested-card-title">
+          <span>RML descriptor #${count}</span>
+          <button type="button" class="btn btn-danger" onclick="this.closest('.rml-card').remove()">Remove</button>
+        </div>
+        <div class="field">
+          <label>RML descriptor</label>
+          <input class="mono-input" name="triplification-rml[${graphIndex}][]" type="text" required placeholder="http://someuri.foo">
+        </div>
+      `;
+      rmlList.appendChild(rmlCard);
+    }
+
+    function removeGraph(button) {
+      button.closest(".graph-card").remove();
+    }
+
+    function addMetadating() {
+      metadatingCounter += 1;
+      const list = document.getElementById("metadating-list");
+      const card = document.createElement("div");
+      card.className = "nested-card metadating-card";
+      card.innerHTML = `
+        <div class="nested-card-title">
+          <span>Metadata config #${metadatingCounter}</span>
+          <button type="button" class="btn btn-danger" onclick="this.closest('.metadating-card').remove()">Remove</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label>Graph ID</label>
+            <input name="metadating-graph-id[]" type="text" required>
+          </div>
+          <div class="field">
+            <label>Dataset ID</label>
+            <input class="mono-input" name="metadating-dataset-id[]" type="text" required>
+          </div>
+          <div class="field">
+            <label>Distribution ID</label>
+            <input class="mono-input" name="metadating-distribution-id[]" type="text" required>
+          </div>
+          <div class="field">
+            <label>INI configuration file</label>
+            <input class="mono-input" name="metadating-config[]" type="text" required>
+          </div>
+        </div>
+      `;
+      list.appendChild(card);
+    }
+  </script>
+  {% endif %}
+</body>
+</html>

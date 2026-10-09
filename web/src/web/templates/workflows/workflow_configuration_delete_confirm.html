@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete configuration — ELEA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Delete configuration</h1>
+        <p>
+          Please review the configuration metadata before confirming deletion.
+          This action cannot be undone.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <a
+          href="{{ url_for('workflow_detail', workflow_id=workflow.id) }}"
+          class="btn"
+        >
+          ← Back to configurations
+        </a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Confirm deletion</h2>
+            <p>You are about to permanently remove this workflow configuration.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="badges">
+              <span class="badge">{{ workflow.id }}</span>
+              <span class="badge">Configuration</span>
+              <span class="badge badge-open">Deletion requested</span>
+            </div>
+
+            <div class="section-card">
+              <div class="section-card-header">
+                <h3>Configuration metadata</h3>
+              </div>
+
+              <div class="section-card-body">
+                <div class="field-grid">
+                  <div class="field">
+                    <label>Configuration ID</label>
+                    <div class="readonly mono">{{ configuration.config_id }}</div>
+                  </div>
+
+                  <div class="field">
+                    <label>Name</label>
+                    <div class="readonly">{{ configuration.name }}</div>
+                  </div>
+
+                  <div class="field full">
+                    <label>Description</label>
+                    <div class="readonly multiline">
+                      {{ configuration.description or 'No description provided.' }}
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label>Workflow ID</label>
+                    <div class="readonly mono">{{ configuration.workflow_id }}</div>
+                  </div>
+
+                  <div class="field">
+                    <label>Workflow name</label>
+                    <div class="readonly">{{ workflow.name }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="notice-box">
+              Deleting this configuration will remove its metadata and execution settings.
+              Existing workflow definitions will not be deleted.
+            </div>
+
+            <form
+              method="POST"
+              action="{{ url_for('workflow_configuration_delete_confirm', workflow_id=workflow.id, configuration_id=configuration.config_id) }}"
+              class="toolbar"
+            >
+              <button type="submit" class="btn btn-danger">
+                Yes, delete configuration
+              </button>
+
+              <a
+                href="{{ url_for('workflow_detail', workflow_id=workflow.id) }}"
+                class="btn"
+              >
+                Cancel
+              </a>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Workflow context</h2>
+            <p>The configuration belongs to this workflow.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="side-block">
+              <h3>{{ workflow.name }}</h3>
+              <p>{{ workflow.description or 'No workflow description provided.' }}</p>
+            </div>
+
+            <div class="side-block">
+              <h3>Identifiers</h3>
+              <p><span class="mono">Workflow ID:</span> {{ workflow.id }}</p>
+              <p><span class="mono">Workflow URI:</span> {{ workflow.uri or '—' }}</p>
+            </div>
+
+            <div class="side-block">
+              <h3>Deletion policy</h3>
+              <ul>
+                <li>The workflow remains available.</li>
+                <li>Only this configuration is removed.</li>
+                <li>The action should be confirmed only if no execution depends on it.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

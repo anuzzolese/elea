@@ -1,0 +1,290 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ELEA REST API",
+    "version": "development",
+    "description": "HTTP API exposed by the modular ELEA components. Browser-only HTML/form routes are intentionally omitted unless they also expose a machine-readable representation."
+  },
+  "paths": {
+    "/workflows": {
+      "get": {
+        "summary": "List workflow definitions",
+        "operationId": "listWorkflows",
+        "responses": {
+          "200": {
+            "description": "Workflow catalogue in the negotiated representation.",
+            "content": {
+              "text/turtle": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "@prefix flow: <https://w3id.org/whow/onto/flow/> .\n<https://example.org/workflow/example> a flow:Plan ."
+              },
+              "application/rdf+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/ld+json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object"
+                    },
+                    {
+                      "type": "array"
+                    }
+                  ]
+                }
+              },
+              "application/n-triples": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or credentials are invalid.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "406": {
+            "description": "None of the requested RDF media types is supported."
+          }
+        },
+        "description": "Returns the workflow catalogue. Use the HTTP Accept header to select an RDF serialisation. Requests accepting text/html are served by the browser-oriented workflow catalogue.",
+        "tags": [
+          "Workflow Management"
+        ],
+        "parameters": [
+          {
+            "name": "Accept",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "text/turtle",
+                "application/rdf+xml",
+                "application/ld+json",
+                "application/n-triples",
+                "text/html"
+              ],
+              "default": "text/turtle"
+            },
+            "description": "Preferred representation. If omitted, ELEA defaults to Turtle unless the client negotiates HTML.",
+            "required": false
+          }
+        ],
+        "security": [
+          {
+            "basicAuth": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/workflow/{workflow_id}/configuration/{configuration_id}": {
+      "delete": {
+        "summary": "Delete a workflow configuration",
+        "operationId": "deleteWorkflowConfiguration",
+        "responses": {
+          "200": {
+            "description": "Configuration deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "workflow_id",
+                    "configuration_id"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "workflow_id": {
+                      "type": "string"
+                    },
+                    "configuration_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "message": "Configuration deleted",
+                  "workflow_id": "example-workflow",
+                  "configuration_id": "configuration-1"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required or credentials are invalid.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "description": "Deletes the named RDF graph that stores the selected workflow configuration. The operation is idempotent at the GraphDB graph level.",
+        "tags": [
+          "Workflow Management"
+        ],
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the workflow.",
+            "required": true
+          },
+          {
+            "name": "configuration_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the workflow configuration.",
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "basicAuth": []
+          },
+          {
+            "sessionCookie": []
+          }
+        ]
+      }
+    },
+    "/mapper/{graph_id}": {
+      "get": {
+        "summary": "Retrieve a generated RDF graph",
+        "operationId": "getGeneratedGraph",
+        "responses": {
+          "200": {
+            "description": "Generated RDF graph in N-Triples syntax.",
+            "content": {
+              "application/n-triples": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Graph not found."
+          }
+        },
+        "description": "Returns an RDF graph generated by the triplification component. Graphs are persisted as N-Triples files.",
+        "tags": [
+          "Triplification"
+        ],
+        "parameters": [
+          {
+            "name": "graph_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier or filename of the generated graph.",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ingestion/{dataset_id}": {
+      "get": {
+        "summary": "Retrieve an ingested dataset",
+        "operationId": "getIngestedDataset",
+        "responses": {
+          "200": {
+            "description": "Dataset file.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Dataset not found."
+          }
+        },
+        "description": "Returns a dataset file previously acquired by the ingestion component. The identifier is the local dataset identifier assigned during ingestion.",
+        "tags": [
+          "Ingestion"
+        ],
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the ingested dataset file.",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basicAuth": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "HTTP Basic authentication using an ELEA user account. Primarily intended for programmatic REST clients."
+      },
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session",
+        "description": "Flask session cookie created after authentication through the ELEA web interface."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Ingestion"
+    },
+    {
+      "name": "Triplification"
+    },
+    {
+      "name": "Workflow Management"
+    }
+  ]
+}

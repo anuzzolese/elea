@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create workflow — ELEA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elea.css') }}">
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="title-wrap">
+        <h1>Create workflow</h1>
+        <p>
+          Instantiate a new RDF generation workflow compliant with the FLOW ontology,
+          then customise the activities and execution details as an Apache Airflow DAG.
+        </p>
+      </div>
+
+      <div class="actions-inline">
+        <a href="{{ url_for('workflows') }}" class="btn">← Back to workflows</a>
+      </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="layout">
+      <main>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Workflow definition</h2>
+            <p>Describe the plan-level metadata and initialise the first sequence of activities.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="badges">
+              <span class="badge">NEW</span>
+              <span class="badge badge-formal">FLOW-compliant</span>
+              <span class="badge">Plan</span>
+              <span class="badge">Airflow DAG</span>
+            </div>
+
+            <form method="POST" action="{{ url_for('workflow') }}">
+              <div class="section-title">General metadata</div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="workflow_name">Workflow name</label>
+                  <input
+                    type="text"
+                    id="workflow_name"
+                    name="workflow_name"
+                    placeholder="e.g. WHOW CSV to RDF pipeline"
+                    value="{{ form_data.workflow_name if form_data else '' }}"
+                    required
+                  />
+                  <div class="help">Human-readable title of the workflow.</div>
+                </div>
+
+                <div class="field">
+                  <label for="workflow_id">Workflow identifier</label>
+                  <input
+                    type="text"
+                    id="workflow_id"
+                    name="workflow_id"
+                    placeholder="e.g. whow_csv_rdf_pipeline"
+                    value="{{ form_data.workflow_id if form_data else '' }}"
+                    required
+                  />
+                  <div class="help">Stable internal identifier and DAG-friendly name.</div>
+                </div>
+
+                <div class="field full">
+                  <label for="description">Description</label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the purpose and scope of the workflow."
+                  >{{ form_data.description if form_data else '' }}</textarea>
+                </div>
+
+                <div class="field">
+                  <label for="base_uri">Base URI</label>
+                  <input
+                    type="text"
+                    id="base_uri"
+                    name="base_uri"
+                    placeholder="https://example.org/workflow/"
+                    value="{{ form_data.base_uri if form_data else '' }}"
+                  />
+                  <div class="help">Base namespace for generated workflow resources.</div>
+                </div>
+
+              </div>
+
+              <div class="section-title" style="margin-top: 20px;">Execution settings</div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="schedule">Schedule</label>
+                  <select id="schedule" name="schedule">
+                    <option value="@once">@once</option>
+                    <option value="@daily">@daily</option>
+                    <option value="@weekly">@weekly</option>
+                    <option value="manual">Manual only</option>
+                  </select>
+                  <div class="help">Stored as workflow metadata; the current DAG factory is manually triggered.</div>
+                </div>
+
+                <div class="field">
+                  <label for="retries">Retries</label>
+                  <input
+                    type="number"
+                    id="retries"
+                    name="retries"
+                    min="0"
+                    value="{{ form_data.retries if form_data and form_data.retries is not none else 1 }}"
+                  />
+                  <div class="help">Stored as workflow metadata; the current DAG factory uses its own task retry settings.</div>
+                </div>
+              </div>
+
+              <div class="section-title" style="margin-top: 20px;">Initial workflow steps</div>
+
+              <div class="step-list" id="step-list">
+                <div class="step-card">
+                  <div class="step-top">
+                    <span class="step-id">STEP-01</span>
+                    <span class="step-type">Activity</span>
+                  </div>
+
+                  <div class="field-grid">
+                    <div class="field">
+                      <label for="step_name_1">Step name</label>
+                      <input type="text" id="step_name_1" name="step_name[]" placeholder="e.g. Extract source data" />
+                    </div>
+
+                    <div class="field">
+                      <label for="service_1">Bound service</label>
+                      <select id="service_1" name="service_name[]">
+                        <option value="">Select a service</option>
+                        <option value="https://w3id.org/whow/onto/flow/ingestion">Data ingestion</option>
+              <option value="https://w3id.org/whow/onto/flow/preprocessing">Pre-processing</option>
+              <option value="https://w3id.org/whow/onto/flow/mapping">Triplification</option>
+              <option value="https://w3id.org/whow/onto/flow/validation">Validation</option>
+              <option value="https://w3id.org/whow/onto/flow/storing">Storing</option>
+                      </select>
+                    </div>
+
+                    <div class="field full">
+                      <label for="step_desc_1">Step description</label>
+                      <textarea id="step_desc_1" name="step_description[]" placeholder="Describe the role of this activity in the workflow."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toolbar">
+                <button type="button" class="btn" onclick="addStep()">+ Add step</button>
+              </div>
+
+              <div class="toolbar" style="margin-top: 24px;">
+                <button type="submit" class="btn btn-primary">Create workflow</button>
+                <a href="{{ url_for('workflows') }}" class="btn">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <aside>
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Preview</h2>
+            <p>Expected conceptual structure of the new workflow.</p>
+          </div>
+
+          <div class="panel-body">
+            <div class="side-block">
+              <h3>FLOW mapping</h3>
+              <p>
+                The workflow will instantiate a <span class="mono">flow:Plan</span>.
+                Each step will correspond to a <span class="mono">flow:Activity</span>,
+                optionally bound to a service and ordered in sequence.
+              </p>
+            </div>
+
+            <div class="side-block">
+              <h3>Generated artefacts</h3>
+              <ul>
+                <li>Workflow/plan metadata</li>
+                <li>Activity sequence</li>
+                <li>Service bindings</li>
+                <li>Apache Airflow DAG metadata</li>
+              </ul>
+            </div>
+
+            <div class="side-block">
+              <h3>Guidance</h3>
+              <p>
+                Start with a minimal plan and a few activities. Detailed configuration,
+                parameters, mappings, and execution settings can be refined after creation.
+              </p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let stepCounter = 1;
+
+    function addStep() {
+      stepCounter += 1;
+
+      const stepList = document.getElementById("step-list");
+      const card = document.createElement("div");
+      card.className = "step-card";
+
+      card.innerHTML = `
+        <div class="step-top">
+          <span class="step-id">STEP-${String(stepCounter).padStart(2, '0')}</span>
+          <span class="step-type">Activity</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="step_name_${stepCounter}">Step name</label>
+            <input type="text" id="step_name_${stepCounter}" name="step_name[]" placeholder="e.g. New workflow step" />
+          </div>
+
+          <div class="field">
+            <label for="service_${stepCounter}">Bound service</label>
+            <select id="service_${stepCounter}" name="service_name[]">
+              <option value="">Select a service</option>
+              <option value="https://w3id.org/whow/onto/flow/ingestion">Data ingestion</option>
+              <option value="https://w3id.org/whow/onto/flow/preprocessing">Pre-processing</option>
+              <option value="https://w3id.org/whow/onto/flow/mapping">Triplification</option>
+              <option value="https://w3id.org/whow/onto/flow/validation">Validation</option>
+              <option value="https://w3id.org/whow/onto/flow/storing">Storing</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="step_desc_${stepCounter}">Step description</label>
+            <textarea id="step_desc_${stepCounter}" name="step_description[]" placeholder="Describe the role of this activity in the workflow."></textarea>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn-danger" onclick="removeStep(this)">Remove step</button>
+        </div>
+      `;
+
+      stepList.appendChild(card);
+    }
+
+    function removeStep(button) {
+      const card = button.closest(".step-card");
+      if (card) {
+        card.remove();
+      }
+    }
+  </script>
+</body>
+</html>

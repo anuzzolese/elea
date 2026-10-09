@@ -1,0 +1,684 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "ELEA WebSocket API",
+    "version": "development",
+    "description": "WebSocket request/response contracts used by Airflow to execute modular ELEA workflow components."
+  },
+  "defaultContentType": "application/json",
+  "servers": {
+    "eleaWebSocket": {
+      "host": "localhost:8765",
+      "protocol": "ws",
+      "description": "ELEA WebSocket server used by Airflow workflow activities."
+    }
+  },
+  "channels": {
+    "triplestore": {
+      "address": "/triplestore",
+      "title": "Triplestore service",
+      "servers": [
+        {
+          "$ref": "#/servers/eleaWebSocket"
+        }
+      ],
+      "messages": {
+        "request": {
+          "$ref": "#/components/messages/TriplestoreRequest"
+        },
+        "response": {
+          "$ref": "#/components/messages/TriplestoreResponse"
+        }
+      },
+      "description": "Persists generated RDF graphs (and, when supplied, RDF metadata) through the configured TripleStoreManager.",
+      "tags": [
+        {
+          "name": "Storage"
+        },
+        {
+          "name": "Workflow execution"
+        }
+      ]
+    },
+    "mapping": {
+      "address": "/mapping",
+      "title": "Triplification service",
+      "servers": [
+        {
+          "$ref": "#/servers/eleaWebSocket"
+        }
+      ],
+      "messages": {
+        "request": {
+          "$ref": "#/components/messages/MappingRequest"
+        },
+        "response": {
+          "$ref": "#/components/messages/MappingResponse"
+        }
+      },
+      "description": "Applies one or more RML mappings to a DataCollection and returns references to the generated N-Triples graphs.",
+      "tags": [
+        {
+          "name": "Triplification"
+        },
+        {
+          "name": "Workflow execution"
+        }
+      ]
+    },
+    "ingestion": {
+      "address": "/ingestion",
+      "title": "Ingestion service",
+      "servers": [
+        {
+          "$ref": "#/servers/eleaWebSocket"
+        }
+      ],
+      "messages": {
+        "request": {
+          "$ref": "#/components/messages/IngestionRequest"
+        },
+        "response": {
+          "$ref": "#/components/messages/IngestionResponse"
+        }
+      },
+      "description": "Acquires the configured dataset distributions, exposes the local copies through ELEA, and returns a DataCollection for downstream activities.",
+      "tags": [
+        {
+          "name": "Ingestion"
+        },
+        {
+          "name": "Workflow execution"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "receiveTriplestoreRequest": {
+      "action": "receive",
+      "summary": "Receive Triplestore service request",
+      "channel": {
+        "$ref": "#/channels/triplestore"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/triplestore/messages/request"
+        }
+      ]
+    },
+    "sendTriplestoreResponse": {
+      "action": "send",
+      "summary": "Send Triplestore service response",
+      "channel": {
+        "$ref": "#/channels/triplestore"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/triplestore/messages/response"
+        }
+      ]
+    },
+    "receiveMappingRequest": {
+      "action": "receive",
+      "summary": "Receive Triplification service request",
+      "channel": {
+        "$ref": "#/channels/mapping"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/mapping/messages/request"
+        }
+      ]
+    },
+    "sendMappingResponse": {
+      "action": "send",
+      "summary": "Send Triplification service response",
+      "channel": {
+        "$ref": "#/channels/mapping"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/mapping/messages/response"
+        }
+      ]
+    },
+    "receiveIngestionRequest": {
+      "action": "receive",
+      "summary": "Receive Ingestion service request",
+      "channel": {
+        "$ref": "#/channels/ingestion"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/ingestion/messages/request"
+        }
+      ]
+    },
+    "sendIngestionResponse": {
+      "action": "send",
+      "summary": "Send Ingestion service response",
+      "channel": {
+        "$ref": "#/channels/ingestion"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/ingestion/messages/response"
+        }
+      ]
+    }
+  },
+  "components": {
+    "messages": {
+      "TriplestoreRequest": {
+        "name": "TriplestoreRequest",
+        "title": "Triplestore request",
+        "contentType": "application/json",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "graphs": {
+              "type": "array",
+              "description": "Generated RDF graphs to load into the GraphDB data repository.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "uri"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "metadata": {
+              "type": "array",
+              "description": "Additional RDF metadata graphs to persist.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "uri"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "graphs"
+              ]
+            },
+            {
+              "required": [
+                "metadata"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        "summary": "Graph references passed from the preceding workflow activity.",
+        "examples": [
+          {
+            "payload": {
+              "graphs": [
+                {
+                  "id": "knowledge-graph",
+                  "uri": "http://localhost:8080/mapper/knowledge-graph.nt"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "TriplestoreResponse": {
+        "name": "TriplestoreResponse",
+        "title": "Triplestore response",
+        "contentType": "application/json",
+        "payload": {
+          "type": "object",
+          "required": [
+            "status",
+            "content"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failure"
+              ]
+            },
+            "content": {
+              "type": "object",
+              "properties": {
+                "graphs": {
+                  "type": "array",
+                  "description": "Generated RDF graphs to load into the GraphDB data repository.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "uri"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "metadata": {
+                  "type": "array",
+                  "description": "Additional RDF metadata graphs to persist.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "uri"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "graphs"
+                  ]
+                },
+                {
+                  "required": [
+                    "metadata"
+                  ]
+                }
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "summary": "Storage outcome; the content echoes the received graph references.",
+        "examples": [
+          {
+            "payload": {
+              "status": "success",
+              "content": {
+                "graphs": [
+                  {
+                    "id": "knowledge-graph",
+                    "uri": "http://localhost:8080/mapper/knowledge-graph.nt"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "MappingRequest": {
+        "name": "MappingRequest",
+        "title": "Mapping request",
+        "contentType": "application/json",
+        "payload": {
+          "type": "object",
+          "required": [
+            "data",
+            "graphs"
+          ],
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "filename",
+                  "uri"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "filename": {
+                    "type": "string"
+                  },
+                  "uri": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "graphs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "rmls"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Identifier assigned to the generated RDF graph."
+                  },
+                  "rmls": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "uri"
+                      ],
+                      "properties": {
+                        "uri": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "RML mapping document."
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "summary": "DataCollection plus RML graph configurations sent by Airflow.",
+        "examples": [
+          {
+            "payload": {
+              "data": [
+                {
+                  "id": "source-1",
+                  "filename": "source.csv",
+                  "uri": "http://localhost:8080/ingestion/source.csv"
+                }
+              ],
+              "graphs": [
+                {
+                  "id": "knowledge-graph",
+                  "rmls": [
+                    {
+                      "uri": "https://example.org/mapping.ttl"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "MappingResponse": {
+        "name": "MappingResponse",
+        "title": "Mapping response",
+        "contentType": "application/json",
+        "payload": {
+          "type": "object",
+          "required": [
+            "status",
+            "content"
+          ],
+          "properties": {
+            "status": {
+              "const": "success"
+            },
+            "content": {
+              "type": "object",
+              "required": [
+                "graphs"
+              ],
+              "properties": {
+                "graphs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "uri"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "uri": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "summary": "References to RDF graphs produced by PyRML.",
+        "examples": [
+          {
+            "payload": {
+              "status": "success",
+              "content": {
+                "graphs": [
+                  {
+                    "id": "knowledge-graph",
+                    "uri": "http://localhost:8080/mapper/knowledge-graph.nt"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "IngestionRequest": {
+        "name": "IngestionRequest",
+        "title": "Ingestion request",
+        "contentType": "application/json",
+        "payload": {
+          "type": "object",
+          "required": [
+            "title",
+            "description",
+            "distributions",
+            "store"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "description": "Title assigned to the generated DCAT catalog."
+            },
+            "description": {
+              "type": "string",
+              "description": "Description assigned to the generated DCAT catalog."
+            },
+            "distributions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "mimetype",
+                  "accessURL"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Logical identifier propagated to downstream activities."
+                  },
+                  "mimetype": {
+                    "type": "string",
+                    "description": "Media type of the remote distribution."
+                  },
+                  "accessURL": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "URL from which ELEA downloads the distribution."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "store": {
+              "type": "boolean",
+              "description": "Reserved workflow flag. The current ingestion implementation always materializes the acquired distributions locally."
+            }
+          },
+          "additionalProperties": false
+        },
+        "summary": "Dataset acquisition configuration sent by an Airflow task.",
+        "examples": [
+          {
+            "payload": {
+              "title": "Example dataset",
+              "description": "Input data for the workflow",
+              "distributions": [
+                {
+                  "id": "source-1",
+                  "mimetype": "text/csv",
+                  "accessURL": "https://example.org/data.csv"
+                }
+              ],
+              "store": true
+            }
+          }
+        ]
+      },
+      "IngestionResponse": {
+        "name": "IngestionResponse",
+        "title": "Ingestion response",
+        "contentType": "application/json",
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "status",
+                "content"
+              ],
+              "properties": {
+                "status": {
+                  "const": "success"
+                },
+                "content": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "filename",
+                          "uri"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "filename": {
+                            "type": "string"
+                          },
+                          "uri": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "status",
+                "content"
+              ],
+              "properties": {
+                "status": {
+                  "const": "error"
+                },
+                "content": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "summary": "DataCollection returned after acquisition.",
+        "examples": [
+          {
+            "payload": {
+              "status": "success",
+              "content": {
+                "data": [
+                  {
+                    "id": "source-1",
+                    "filename": "3bcf2b3f-4ae0-4c24-9a37-5e9d0a6a7e68",
+                    "uri": "http://localhost:8080/ingestion/3bcf2b3f-4ae0-4c24-9a37-5e9d0a6a7e68.csv"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Ingestion"
+    },
+    {
+      "name": "Storage"
+    },
+    {
+      "name": "Triplification"
+    },
+    {
+      "name": "Workflow execution"
+    }
+  ]
+}

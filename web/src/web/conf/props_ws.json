@@ -1,0 +1,4 @@
+{
+  "websocket.host": "0.0.0.0",
+  "websocket.port": "8765"
+}
