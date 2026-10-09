@@ -1,0 +1,85 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: Python 3.11
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            web/src/requirements.txt
+
+      - name: Install development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Compile modular Python sources
+        run: |
+          python -m compileall -q \
+            web/src/api \
+            web/src/ingestion \
+            web/src/store_manager \
+            web/src/triplifier \
+            web/src/web \
+            web/src/workflow_manager \
+            web/src/main.py \
+            web/src/manage_users.py \
+            web/src/namespaces.py \
+            dags \
+            scripts
+
+      - name: Run unit and integration tests with coverage
+        run: |
+          python -m pytest \
+            --cov \
+            --cov-config=.coveragerc \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml
+
+      - name: Regenerate API contracts
+        run: |
+          python scripts/generate_openapi.py
+          python scripts/generate_asyncapi.py
+
+      - name: Check generated API contracts are committed
+        run: |
+          git diff --exit-code -- \
+            docs/openapi.json \
+            docs/openapi.yaml \
+            docs/asyncapi.json \
+            docs/asyncapi.yaml
+
+      - name: Check repository release hygiene
+        run: python scripts/release_check.py
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-python-3.11
+          path: coverage.xml
+          if-no-files-found: ignore
+          retention-days: 14
