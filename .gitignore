@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Airflow runtime state
+logs/*
+!logs/.gitkeep
+plugins/__pycache__/
+
+# GraphDB runtime state, repositories, users, logs, and licences
+graphdb/home/*
+!graphdb/home/.gitkeep
+
+# ELEA ingestion runtime artefacts
+web/src/ingestion/data/*
+!web/src/ingestion/data/.gitkeep
+web/src/ingestion/meta/*
+!web/src/ingestion/meta/.gitkeep
+
+# Store-manager generated graphs
+web/src/store_manager/graphs/*
+!web/src/store_manager/graphs/.gitkeep
+
+# Temporary/build artefacts
+build/
+dist/
+*.egg-info/
+
+# GraphDB licence files are local deployment artefacts
+graphdb/*.license
+
+# Triplifier runtime artefacts
+web/src/triplifier/graphs/*
+!web/src/triplifier/graphs/.gitkeep
+web/src/triplifier/rml/*
+!web/src/triplifier/rml/.gitkeep
+
+# Additional local caches / databases
+.mypy_cache/
+.ruff_cache/
+*.log
+*.sqlite
+*.sqlite3
+*.db

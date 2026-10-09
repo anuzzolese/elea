@@ -1,0 +1,27 @@
+[run]
+branch = True
+relative_files = True
+source =
+    web/src/api
+    web/src/ingestion
+    web/src/store_manager
+    web/src/triplifier
+    web/src/web
+    web/src/workflow_manager
+
+[report]
+fail_under = 45
+show_missing = True
+skip_covered = False
+precision = 1
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    if __name__ == .__main__.:
+    raise NotImplementedError
+
+[html]
+directory = htmlcov
+
+[xml]
+output = coverage.xml
