@@ -17,8 +17,8 @@ flowchart TB
     end
 
     subgraph SEM[Semantic persistence]
-        GW[(GraphDB<br/>workflows repository)]
-        GD[(GraphDB<br/>data repository)]
+        GW[(GraphDB|Virtuoso|Etc.<br/>workflows repository)]
+        GD[(GGraphDB|Virtuoso|Etc.<br/>data repository)]
     end
 
     AF[Apache Airflow]
