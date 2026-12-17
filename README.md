@@ -486,6 +486,9 @@ The main user-facing and developer-facing documentation layers are now available
 
 ## License
 
-A project-level open-source licence has **not yet been selected**. This is an explicit blocker for the first tagged public release; see [Release preparation](docs/release.md). Do not infer ELEA's licence from the licences of its dependencies.
+### License
 
-Third-party components, including GraphDB, Apache Airflow, PyRML, and the Python dependencies, remain subject to their respective licences.
+ELEA is released under the **European Union Public Licence (EUPL), version 1.2** (`EUPL-1.2`), an open-source licence approved by the European Commission.
+The licence permits the use, modification, and redistribution of the software under its terms, promoting transparency, collaboration, and reuse.
+
+For further details, see the [EUPL 1.2 licence text](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) and the `LICENSE` file in the repository.
