@@ -51,16 +51,49 @@ services:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      # TCP is unavailable while the MySQL entrypoint is setting up its temporary server.
+      # Therefore this checks readiness of the final, authenticated database connection.
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=tcp --host=127.0.0.1
+          --user="$${MYSQL_USER}" --database="$${MYSQL_DATABASE}"
+          --execute='SELECT 1' >/dev/null 2>&1
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  db-init:
+    # The official image runs /docker-entrypoint-initdb.d only on a fresh volume.
+    # This one-shot service also fixes schemas missing from an existing volume.
+    image: mysql:8.0
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ELEA_DB_NAME: ${ELEA_DB_NAME:-elea_users}
+      ELEA_DB_USER: ${ELEA_DB_USER:-elea}
+      ELEA_DB_PASSWORD: ${ELEA_DB_PASSWORD:?Set ELEA_DB_PASSWORD in .env}
+    volumes:
+      - ./db/init.sql:/schema/init.sql:ro
+      - ./db/init-schema.sh:/schema/init-schema.sh:ro
+    entrypoint: ["/bin/sh", "/schema/init-schema.sh"]
+
   web:
     build: ./web
     restart: always
+    # The schema is ready after db-init; seed the initial login before the app starts.
+    # Running this again preserves existing users and password hashes.
+    command: ["/bin/sh", "-c", "python bootstrap_user.py && exec python main.py"]
     ports:
       - "8080:8000"
       - "8765:8765"
     depends_on:
-      db:
-        condition: service_started
+      db-init:
+        condition: service_completed_successfully
       graphdb-init:
         condition: service_completed_successfully
     environment:
@@ -87,7 +120,8 @@ services:
     image: phpmyadmin:5.2.3
     restart: always
     depends_on:
-      - db
+      db-init:
+        condition: service_completed_successfully
     ports:
       - "9090:80"
     environment:
@@ -100,10 +134,22 @@ services:
     image: ontotext/graphdb:11.3.1
     container_name: "triplestore"
     restart: always
+
     ports:
       - "7200:7200"
+
+    environment:
+      GDB_JAVA_OPTS: "-Dgraphdb.license.file=/etc/graphdb/graphdb.license"
+
     volumes:
       - ./graphdb/home:/opt/graphdb/home
+      - type: bind
+        source: ${GRAPHDB_LICENSE_FILE:?Set GRAPHDB_LICENSE_FILE in .env}
+        target: /etc/graphdb/graphdb.license
+        read_only: true
+        bind:
+          create_host_path: false
+
     dns:
       - 8.8.8.8
       - 1.1.1.1
